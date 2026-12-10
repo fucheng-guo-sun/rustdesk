@@ -70,6 +70,12 @@ while [ $SECONDS -lt $end ] && [ $got -lt 2 ]; do
   sleep 0.5
 done
 log "images seen: $got"
+log "== send: copy text, then a screenshot, to the host"
+printf "text-from-mac" | pbcopy
+sleep 6
+screencapture -c -x -R 100,100,320,200
+log "   pasteboard: $(pb)"
+sleep 10
 osascript -e 'tell application "TextEdit" to quit saving no' >/dev/null 2>&1 || true
 pkill -f RustDesk.app/Contents/MacOS/RustDesk
 log done

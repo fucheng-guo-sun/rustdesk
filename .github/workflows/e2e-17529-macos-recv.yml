@@ -3,7 +3,7 @@ name: Issue 17529 image clipboard to macOS
 
 on:
   push:
-    branches: [e2e/i17529-macos-recv]
+    branches: [e2e/i17529-macos-recv-fix]
     paths: [e2e/i17529/RUN-recv]
 
 permissions:
