@@ -1,0 +1,65 @@
+# Throwaway: issue #17529 e2e, a macOS controller copies an image to Linux hosts on another machine.
+name: Issue 17529 image clipboard from macOS
+
+on:
+  push:
+    branches: [e2e/i17529-image-clipboard]
+    paths: [e2e/i17529/RUN-macos]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/i17529
+
+      - name: Unpack RustDesk 1.5.5
+        run: |
+          mkdir -p "$RUNNER_TEMP/rd" && cd "$RUNNER_TEMP/rd"
+          curl -sSfL -o rd.dmg https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg
+          echo "9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a  rd.dmg" | shasum -a 256 -c -
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/mnt" rd.dmg >/dev/null
+          ditto "$RUNNER_TEMP/mnt/RustDesk.app" RustDesk.app
+          hdiutil detach "$RUNNER_TEMP/mnt" >/dev/null
+          xattr -cr RustDesk.app
+          sw_vers
+
+      - name: Key for the host secret
+        run: |
+          mkdir -p "$RUNNER_TEMP/k" pub
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$RUNNER_TEMP/k/key.pem" 2>/dev/null
+          openssl pkey -in "$RUNNER_TEMP/k/key.pem" -pubout -out pub/pub.pem
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey
+          path: pub/pub.pem
+
+      - name: Wait for the host secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f="e2e/i17529/secret-$GITHUB_RUN_ID.b64"
+          for i in $(seq 120); do
+            gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=$GITHUB_REF_NAME" -H "Accept: application/vnd.github.raw" > s.b64 2>/dev/null && break
+            sleep 10
+          done
+          base64 -d -i s.b64 | openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k/key.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 > "$RUNNER_TEMP/k/secret"
+          echo "::add-mask::$(sed -n 1p "$RUNNER_TEMP/k/secret")"
+          echo "::add-mask::$(sed -n 2p "$RUNNER_TEMP/k/secret")"
+
+      - name: Copy images in sessions to the base and the fixed host
+        run: bash e2e/i17529/macos.sh "$RUNNER_TEMP/k/secret" "$RUNNER_TEMP/rd" "$RUNNER_TEMP/rd/out"
+
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: macos-results
+          path: ${{ runner.temp }}/rd/out
