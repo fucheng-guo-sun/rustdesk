@@ -8,6 +8,7 @@ echo "$(sed -n 1p "$SECRET") i17529-host.test" | sudo tee -a /etc/hosts >/dev/nu
 ts() { python3 -c 'import datetime; print(datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M:%S.%f")[:-3])'; }
 log() { echo "$(ts) $*" | tee -a "$OUT/timeline.txt"; }
 types() { osascript -l JavaScript -e 'ObjC.import("AppKit"); var p=$.NSPasteboard.generalPasteboard; var t=p.types; var r=[]; for (var i=0;i<t.count;i++){ var n=t.objectAtIndex(i).js; var d=p.dataForType(n); r.push(n+"="+(d.isNil()?"nil":d.length)); } r.join(" ")' 2>&1; }
+pngsha() { osascript -l JavaScript -e 'ObjC.import("AppKit"); $.NSPasteboard.generalPasteboard.dataForType("public.png").writeToFileAtomically("/tmp/i17529.png", true)' >/dev/null 2>&1; shasum -a 256 /tmp/i17529.png | cut -c1-16; }
 
 C="$HOME/Library/Preferences/com.carriez.RustDesk"
 mkdir -p "$C"
@@ -21,9 +22,12 @@ session() {
   sleep 30
   screencapture -x "$OUT/$name-session.png" 2>/dev/null || true
   for n in 1 2; do
+    printf "text-before-$name-$n" | pbcopy
+    sleep 6
     log "== $name: copy screenshot $n"
     screencapture -c -x -R "$((100 * n)),100,320,200"
     log "   pasteboard: $(types)"
+    log "   public.png sha256: $(pngsha)"
     sleep 10
   done
   log "== $name: copy text"
