@@ -10,14 +10,14 @@ page.on("pageerror", (e) => console.log(ts(), "pageerror", e.message));
 await page.goto(url);
 await page.waitForFunction(() => typeof window.setByName === "function" && typeof window.init === "function", null, { timeout: 60000 });
 await page.evaluate(async () => { await window.init(); });
-await page.evaluate(([host, key, id, ospw]) => {
+await page.evaluate(([host, key, id, ospw, autoLogin]) => {
   const s = (n, v) => window.setByName(n, JSON.stringify(v));
   s("option", { name: "custom-rendezvous-server", value: host });
   s("option", { name: "key", value: key });
-  s("option:peer", { id, name: "auto-login", value: "Y" });
+  s("option:peer", { id, name: "auto-login", value: autoLogin });
   s("option:peer", { id, name: "os-password", value: ospw });
   s("option:peer", { id, name: "lock-after-session-end", value: true });
-}, [host, key, id, ospw]);
+}, [host, key, id, ospw, process.env.AUTOLOGIN === "N" ? "" : "Y"]);
 console.log(ts(), "peer options", await page.evaluate((id) => {
   const p = JSON.parse(localStorage.getItem("peers") || "{}")[id] || {};
   return JSON.stringify({ "auto-login": p["auto-login"], "lock-after-session-end": p["lock-after-session-end"], "os-password": p["os-password"] ? "<set>" : "" });
