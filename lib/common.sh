@@ -62,3 +62,7 @@ web_session() {
     "$(cat $W/peerid)" "$RDPW" "$OSPW" "$HOSTIP" "$(cat $W/srv/id_ed25519.pub)" "$3" "$W/out/web-$2.png") > "$W/out/web-$2.log" 2>&1
   echo "web session $2 ($1) exit=$?"; grep -E "event|loginDialog|dialog|pageerror|peer options|closed" "$W/out/web-$2.log" | cut -c1-220 | head -25
 }
+lockedhint() { vm 'loginctl show-session $(loginctl list-sessions --no-legend | awk "\$4==\"seat0\"{print \$1}" | head -1) -p LockedHint'; }
+# GNOME locks an idle screen after a few minutes; keep the steps' starting state ours.
+no_idle_lock() { vm 'runuser -u alice -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u alice)/bus gsettings set org.gnome.desktop.session idle-delay 0; runuser -u alice -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u alice)/bus gsettings get org.gnome.desktop.session idle-delay'; }
+unlock_if_locked() { if lockedhint | grep -q yes; then mark "locked before the step: unlock by hand"; mon "sendkey esc"; sleep 3; typestr $OSPW; mon "sendkey ret"; sleep 8; fi; lockedhint; }
