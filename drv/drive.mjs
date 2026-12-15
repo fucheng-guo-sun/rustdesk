@@ -29,7 +29,13 @@ await page.evaluate(([id, rdpw]) => {
   window.setByName("session_start", JSON.stringify({ id }));
 }, [id, rdpw]);
 console.log(ts(), "session started, holding", hold, "s");
-await page.waitForTimeout(Number(hold) * 1000);
+const lockAt = Number(process.env.LOCK_AT || 0);
+if (lockAt > 0) {
+  await page.waitForTimeout(lockAt * 1000);
+  await page.evaluate(() => window.setByName("lock_screen"));
+  console.log(ts(), "lock_screen sent");
+}
+await page.waitForTimeout((Number(hold) - lockAt) * 1000);
 await page.evaluate((id) => window.setByName("session_close", JSON.stringify({ id })), id);
 console.log(ts(), "session closed");
 await page.waitForTimeout(3000);
