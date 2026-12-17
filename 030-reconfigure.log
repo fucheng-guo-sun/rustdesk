@@ -1,0 +1,8 @@
+before: overview=true windowview=true tileseditor=true 
+-- before: 0.434517
+unloaded: overview=false windowview=false tileseditor=false 
+after reconfigure (tileseditor disabled in kwinrc): overview=false windowview=false tileseditor=false 
+-- after: 0.434517
+after restoring kwinrc: overview=false windowview=false tileseditor=false 
+shakecursor outputlocator colorpicker zoom screenedge highlightwindow systembell kscreen 
+exit=0 14:18:28
