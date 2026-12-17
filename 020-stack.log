@@ -1,0 +1,66 @@
+537 /usr/bin/plasmashell --no-respawn
+617 /usr/bin/Xwayland :1 -auth /run/user/1000/xauth_PtEOVO -listenfd 8 -listenfd 9 -displayfd 110 -wm 112 -initfd 11 -rootless
+kwin 6.8.4-2
+plasma-workspace 6.8.4-1
+plasma-desktop 6.8.4-1
+spectacle 1:6.8.4-1
+DISPLAY=:1
+WAYLAND_DISPLAY=wayland-1
+### no privacy: every trigger must change the screen
+-- base: 0.435973
+-- none-alttab: 0.435973
+-- none-debugconsole: 0.459971
+-- none-x11popup: 0.828411
+-- none-spectacle: 0.343258
+-- none-notify: 0.437584
+-- none-osd: 0.4376
+### overlay only
+-- on: 2.57939e-05
+-- overlay-alttab: 2.57939e-05
+-- overlay-debugconsole: 0.441983
+-- overlay-x11popup: 0.651042
+-- overlay-spectacle: 3.87769e-05
+-- overlay-notify: 2.57939e-05
+-- overlay-osd: 2.57939e-05
+### overlay + constrain guard
+probe pid 1262
+2
+-- guard-on: 2.57939e-05
+-- guard-alttab: 2.57939e-05
+-- guard-debugconsole: 0.441987
+-rw-r--r-- 1 alice alice 1489178 Dec 17 14:17 /tmp/cap.png
+kde-s-guard-capture-with-console.png mean=0.407856
+-- guard-x11popup: 0
+-- guard-spectacle: 3.87769e-05
+-- guard-notify: 2.57939e-05
+-- guard-osd: 2.57939e-05
+### guard removed with the overlay: windows stack normally again
+-- off: 0.434524
+-- off-debugconsole: 0.434517
+rustdesk-privacy marked privacy-probe layer=9
+rustdesk-privacy marked privacy-probe layer=9
+Started [systemd-run] bash -c "qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript e2e-guard >/dev/null; sleep 0.5; qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript /tmp/guard.js e2e-guard; qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start".
+e2e-guard below plasmashell | 
+e2e-guard below plasmashell | 
+e2e-guard below plasmashell | 
+e2e-guard below org.kde.konsole | ~ : bash — Konsole
+e2e-guard below org.kde.konsole | ~ : bash — Konsole
+e2e-guard ours 
+e2e-guard ours 
+e2e-guard below  | 
+e2e-guard below  | Debug Console
+e2e-guard below  | 
+e2e-guard below org.kde.spectacle | Unsaved* — Spectacle
+e2e-guard below org.kde.spectacle | Unsaved* — Spectacle
+e2e-guard below org.kde.plasmashell | plasmashell
+e2e-guard below org.kde.plasmashell | plasmashell
+e2e-guard below  | Debug Console
+[1797516971.427] overlay on output 64 configured 1920x1080
+[1797516971.427] overlay on output 65 configured 1024x768
+[1797516971.427] output Virtual-1 (64) covered
+[1797516971.427] output Virtual-2 (65) covered
+[1797516974.438] KWIN_ACK 0/2 in 3.010862518s
+[1797516974.438] BLACKOUT_DONE in 3.011585606s
+[1797516975.440] KWIN_ACK_RECV #1
+[1797516975.940] KWIN_ACK_RECV #2
+exit=0 14:18:02
