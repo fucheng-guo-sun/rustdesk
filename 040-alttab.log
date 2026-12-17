@@ -1,0 +1,40 @@
+### no privacy
+-- none-1: 0.434516
+-- none-2: 0.434516
+-- none-3: 0.434516
+-- none-4: 0.44198
+-- none-5: 0.44198
+-- none-6: 0.44198
+probe pid 2194
+2
+-- on: 0
+effects: overview=false windowview=false tileseditor=false highlightwindow=true 
+### overlay + guard, highlightwindow loaded
+-- hl-1: 0
+-- hl-2: 0
+-- hl-3: 0
+-- hl-4: 0.455757
+-- hl-5: 0.455757
+-- hl-6: 0.455757
+effects: overview=false windowview=false tileseditor=false highlightwindow=false 
+### overlay + guard, highlightwindow unloaded
+-- nohl-1: 2.57939e-05
+-- nohl-2: 2.57939e-05
+-- nohl-3: 0
+-- nohl-4: 0
+-- nohl-5: 0
+-- nohl-6: 2.7844e-05
+### debug console alone
+-- console-1: 2.7844e-05
+-- console-2: 2.7844e-05
+-- console-3: 2.7844e-05
+### crash: unload the scene effects, kill -9 the client, the script reloads them
+before kill: overview=false windowview=false tileseditor=false highlightwindow=false 
+-- killed: 0.431065
+after kill: overview=true windowview=true tileseditor=true highlightwindow=true 
+e2e-guard below  | 
+e2e-guard below privacy-probe | 
+e2e-guard below privacy-probe | 
+Started [systemd-run] bash -c "qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript e2e-guard >/dev/null; sleep 0.5; qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript /tmp/guard.js e2e-guard; qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start".
+e2e-guard restoring effects
+exit=0 14:23:30
