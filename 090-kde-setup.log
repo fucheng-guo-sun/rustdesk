@@ -1,0 +1,15 @@
+pacman=0
+warning: plasma-desktop-6.8.4-1 is up to date -- skipping
+ there is nothing to do
+kwin 6.8.4-2
+plasma-workspace 6.8.4-1
+[Daemon]
+Autolock=false
+LockOnResume=false
+Timeout=0
+WAYLAND_DISPLAY=wayland-1
+1 1000 alice seat0 473 user          tty1 no -
+2 1000 alice -     478 manager       -    no -
+6    0 root  -     914 manager-early -    no -
+7    0 root  -     940 user          -    no -
+exit=0 13:29:15

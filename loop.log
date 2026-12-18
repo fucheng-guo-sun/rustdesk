@@ -22,3 +22,5 @@
 == 080-sway-tests end 13:25:08
 == 085-x11-adj start 13:25:09
 == 085-x11-adj end 13:26:41
+== 090-kde-setup start 13:26:42
+== 090-kde-setup end 13:29:15
