@@ -1,0 +1,11 @@
+install: cannot create regular file '/tmp/e2e/trace-kde-base-adj.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-kde-base-adj.log: No such file or directory
+== kde base adj launch
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-kde-base-adj.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+kde base adj launch: max=/, x 
+bash: line 1: /tmp/e2e/trace-kde-base-adj.log: No such file or directory
+== kde base adj maximize
+/home/runner/w/src/e2e/i17703/hypr/tests3.sh: line 83: max=/: syntax error: operand expected (error token is "/")
+exit=0 13:29:45
