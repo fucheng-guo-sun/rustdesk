@@ -1,0 +1,61 @@
++ systemctl disable sddm
+Removed '/etc/systemd/system/display-manager.service'.
++ systemctl enable gdm
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/gdm.service'.
++ mkdir -p /etc/gdm
++ printf '[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=alice\n'
++ mkdir -p /var/lib/AccountsService/users
++ printf '[User]\nSession=gnome\nSystemAccount=false\n'
++ ls /usr/share/wayland-sessions/
+gnome.desktop
+hyprland-uwsm.desktop
+hyprland.desktop
+plasma.desktop
+sway.desktop
++ gnome-shell --version
+GNOME Shell 51.2
+++ gnome-shell --version
+++ grep -o '[0-9][0-9]*'
+++ head -1
++ V=51
++ U=e2e-unsafe@rustdesk.local
++ D=/home/alice/.local/share/gnome-shell/extensions/e2e-unsafe@rustdesk.local
++ mkdir -p /home/alice/.local/share/gnome-shell/extensions/e2e-unsafe@rustdesk.local
++ printf '{"uuid":"%s","name":"e2e unsafe mode","description":"e2e harness","shell-version":["%s"]}\n' e2e-unsafe@rustdesk.local 51
++ cat
++ chown -R alice:alice /home/alice/.local
++ sudo -u alice dbus-run-session sh -c $'\ngsettings set org.gnome.shell enabled-extensions "[\'e2e-unsafe@rustdesk.local\']"\ngsettings set org.gnome.shell disable-user-extensions false\ngsettings set org.gnome.desktop.session idle-delay 0\ngsettings set org.gnome.desktop.screensaver lock-enabled false\ngsettings set org.gnome.shell welcome-dialog-last-shown-version \'999\'\ngsettings set org.gnome.mutter auto-maximize true\ngsettings get org.gnome.shell enabled-extensions\ngsettings get org.gnome.mutter auto-maximize'
+dbus-daemon[1208]: [session uid=1000 pid=1208 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=1211 comm="gsettings set org.gnome.shell enabled-extensions [")
+dbus-daemon[1208]: [session uid=1000 pid=1208 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+dbus-daemon[1208]: [session uid=1000 pid=1208 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=1000 pid=1211 comm="gsettings set org.gnome.shell enabled-extensions [")
+dbus-daemon[1208]: [session uid=1000 pid=1208 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+['e2e-unsafe@rustdesk.local']
+true
+A connection to the bus can't be made
+1 1000 alice seat0 473  user          tty2 no -
+2 1000 alice -     482  manager       -    no -
+5    0 root  -     1051 user          -    no -
+6    0 root  -     1056 manager-early -    no -
+active
+at-spi
+bus
+dconf
+gcr
+gnome-session-leader-fifo
+gnome-shell
+gnupg
+gvfs
+gvfsd
+p11-kit
+pipewire-0
+pipewire-0-manager
+pipewire-0-manager.lock
+pipewire-0.lock
+pulse
+systemd
+varlink
+wayland-0
+wayland-0.lock
+[true,false,[1600,1000]]
+true
+exit=0 13:32:20

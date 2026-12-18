@@ -26,3 +26,5 @@
 == 090-kde-setup end 13:29:15
 == 100-kde-adj start 13:29:17
 == 100-kde-adj end 13:29:45
+== 110-gnome-setup start 13:29:47
+== 110-gnome-setup end 13:32:20
