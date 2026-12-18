@@ -1,0 +1,62 @@
+modes: [(800, 600), (1024, 768), (1280, 768), (1280, 960), (1280, 1024), (1360, 768), (1400, 1050), (1440, 900), (1600, 1000), (1600, 1200), (1680, 1050), (1792, 1344), (1856, 1392), (1920, 1080), (1920, 1200), (1920, 1440), (2048, 1152), (2560, 1080), (3840, 2160), (4096, 2160), (5120, 2160)]
+applied Virtual-1 800x600@60.317
+[800,600]
+install: cannot create regular file '/tmp/e2e/trace-gauto-base-main.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gauto-base-main.log: No such file or directory
+== gauto base main launch1
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gauto-base-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gauto base launch1: , x 
+bash: line 1: /tmp/e2e/trace-gauto-base-main.log: No such file or directory
+== gauto base main launch2
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gauto-base-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gauto base launch2: , x 
+scp: /tmp/e2e/trace-gauto-base-main.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gauto-base-main.log'
+gzip: /home/runner/w/out/trace-gauto-base-main.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-gauto-pr-main.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gauto-pr-main.log: No such file or directory
+== gauto pr main launch1
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gauto-pr-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gauto pr launch1: , x 
+bash: line 1: /tmp/e2e/trace-gauto-pr-main.log: No such file or directory
+== gauto pr main launch2
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gauto-pr-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gauto pr launch2: , x 
+scp: /tmp/e2e/trace-gauto-pr-main.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gauto-pr-main.log'
+gzip: /home/runner/w/out/trace-gauto-pr-main.log: No such file or directory
+modes: [(800, 600), (1024, 768), (1280, 768), (1280, 960), (1280, 1024), (1360, 768), (1400, 1050), (1440, 900), (1600, 1000), (1600, 1200), (1680, 1050), (1792, 1344), (1856, 1392), (1920, 1080), (1920, 1200), (1920, 1440), (2048, 1152), (2560, 1080), (3840, 2160), (4096, 2160), (5120, 2160)]
+applied Virtual-1 1600x1000@75.000
+exit=0 13:44:21
