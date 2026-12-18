@@ -1,0 +1,30 @@
+gnome.desktop
+hyprland-uwsm.desktop
+hyprland.desktop
+plasma.desktop
+sway.desktop
+1 1000 alice seat0 462 user          tty1 no -
+2 1000 alice -     467 manager       -    no -
+5    0 root  -     547 user          -    no -
+6    0 root  -     552 manager-early -    no -
+bus
+gnupg
+p11-kit
+pipewire-0
+pipewire-0-manager
+pulse
+sway-ipc.1000.476.sock
+systemd
+varlink
+wayland-1
+wayland-1.lock
+{
+  "human_readable": "1.12",
+  "variant": "sway",
+  "major": 1,
+  "minor": 12,
+  "patch": 0,
+  "loaded_config_file_name": "\/home\/alice\/.config\/sway\/config"
+}
+{"name":"Virtual-1","rect":{"x":0,"y":0,"width":1600,"height":1000}}
+exit=0 13:15:31
