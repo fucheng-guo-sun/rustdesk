@@ -1,0 +1,6 @@
+peer
+f7e1c4acac8a8350b1d46efcf52b4d2804cf235621698a63caa89c42262e2489
+LISTEN 0      128                *:21118            *:*          
+  dimensions:    1024x640 pixels (260x163 millimeters)
+peer reachable from the VM
+exit=0 13:11:48
