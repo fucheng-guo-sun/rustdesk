@@ -20,3 +20,5 @@
 == 070-sway-setup end 13:15:31
 == 080-sway-tests start 13:15:32
 == 080-sway-tests end 13:25:08
+== 085-x11-adj start 13:25:09
+== 085-x11-adj end 13:26:41

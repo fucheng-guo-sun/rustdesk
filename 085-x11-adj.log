@@ -1,0 +1,97 @@
+  dimensions:    1600x1000 pixels (423x265 millimeters)
+Screen 0: minimum 1 x 1, current 1600 x 1000, maximum 1600 x 1000
+screen connected 1280x1024+0+0 338mm x 270mm
+   1280x1024      0.00* 
+There are no windows in the stack
+Invalid window '%1'
+Usage: getwindowgeometry [window=%1] [--shell] [--prefix <STR>]
+--shell      - output shell variables for use with eval
+--prefix STR - use prefix for shell variables names (max 16 chars) 
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+xprop: error: Invalid window id format: _NET_WM_STATE.
+x11 base adj l1: geometry , x; 
+mousemove: unrecognized option '-41'
+Usage: mousemove [options] <x> <y>
+-c, --clearmodifiers      - reset active modifiers (alt, etc) while typing
+--screen SCREEN           - which screen to move on, default is current screen
+--sync                    - only exit once the mouse has moved
+-w, --window <windowid>   - specify a window to move relative to.
+unknown opt: 63
+There are no windows in the stack
+Invalid window '%1'
+Usage: getwindowgeometry [window=%1] [--shell] [--prefix <STR>]
+--shell      - output shell variables for use with eval
+--prefix STR - use prefix for shell variables names (max 16 chars) 
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+xprop: error: Invalid window id format: _NET_WM_STATE.
+x11 base adj m1: geometry , x; 
+mousemove: unrecognized option '-37'
+Usage: mousemove [options] <x> <y>
+-c, --clearmodifiers      - reset active modifiers (alt, etc) while typing
+--screen SCREEN           - which screen to move on, default is current screen
+--sync                    - only exit once the mouse has moved
+-w, --window <windowid>   - specify a window to move relative to.
+unknown opt: 63
+There are no windows in the stack
+Invalid window '%1'
+Usage: getwindowgeometry [window=%1] [--shell] [--prefix <STR>]
+--shell      - output shell variables for use with eval
+--prefix STR - use prefix for shell variables names (max 16 chars) 
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+xprop: error: Invalid window id format: _NET_WM_STATE.
+x11 base adj menu: geometry , x; 
+There are no windows in the stack
+Invalid window '%1'
+Usage: getwindowgeometry [window=%1] [--shell] [--prefix <STR>]
+--shell      - output shell variables for use with eval
+--prefix STR - use prefix for shell variables names (max 16 chars) 
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+xprop: error: Invalid window id format: _NET_WM_STATE.
+x11 base adj a1: geometry , x; 
+There are no windows in the stack
+Invalid window '%1'
+Usage: getwindowgeometry [window=%1] [--shell] [--prefix <STR>]
+--shell      - output shell variables for use with eval
+--prefix STR - use prefix for shell variables names (max 16 chars) 
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+xprop: error: Invalid window id format: _NET_WM_STATE.
+x11 pr adj l1: geometry , x; 
+mousemove: unrecognized option '-41'
+Usage: mousemove [options] <x> <y>
+-c, --clearmodifiers      - reset active modifiers (alt, etc) while typing
+--screen SCREEN           - which screen to move on, default is current screen
+--sync                    - only exit once the mouse has moved
+-w, --window <windowid>   - specify a window to move relative to.
+unknown opt: 63
+There are no windows in the stack
+Invalid window '%1'
+Usage: getwindowgeometry [window=%1] [--shell] [--prefix <STR>]
+--shell      - output shell variables for use with eval
+--prefix STR - use prefix for shell variables names (max 16 chars) 
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+xprop: error: Invalid window id format: _NET_WM_STATE.
+x11 pr adj m1: geometry , x; 
+mousemove: unrecognized option '-37'
+Usage: mousemove [options] <x> <y>
+-c, --clearmodifiers      - reset active modifiers (alt, etc) while typing
+--screen SCREEN           - which screen to move on, default is current screen
+--sync                    - only exit once the mouse has moved
+-w, --window <windowid>   - specify a window to move relative to.
+unknown opt: 63
+There are no windows in the stack
+Invalid window '%1'
+Usage: getwindowgeometry [window=%1] [--shell] [--prefix <STR>]
+--shell      - output shell variables for use with eval
+--prefix STR - use prefix for shell variables names (max 16 chars) 
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+xprop: error: Invalid window id format: _NET_WM_STATE.
+x11 pr adj menu: geometry , x; 
+There are no windows in the stack
+Invalid window '%1'
+Usage: getwindowgeometry [window=%1] [--shell] [--prefix <STR>]
+--shell      - output shell variables for use with eval
+--prefix STR - use prefix for shell variables names (max 16 chars) 
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+xprop: error: Invalid window id format: _NET_WM_STATE.
+x11 pr adj a1: geometry , x; 
+exit=0 13:26:41
