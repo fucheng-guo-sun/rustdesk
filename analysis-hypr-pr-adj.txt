@@ -1,0 +1,11 @@
+--- hypr pr adj launch
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 43 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1600x1000, 4 states
+    toplevel 43 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- hypr pr adj display menu
+--- hypr pr adj Adjust Window
+    toplevel 43 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 43 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+
+total toplevel 43 (10.0.2.2:21118 - Remote Desktop - RustDesk): unset_maximized x1

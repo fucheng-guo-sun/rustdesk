@@ -1,0 +1,25 @@
+== hypr base adj launch
+hypr base adj launch: 21,21 1558x958 maxmode=0
+== hypr base adj display menu
+== hypr base adj Adjust Window
+hypr base adj after Adjust Window: 21,21 1558x958 maxmode=1
+--- hypr base adj launch
+    toplevel 34 (rustdesk): -> unset_maximized
+--- hypr base adj display menu
+--- hypr base adj Adjust Window
+    toplevel 50 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+
+total toplevel 34 (rustdesk): unset_maximized x1
+total toplevel 50 (10.0.2.2:21118 - Remote Desktop - RustDesk): unset_maximized x1
+== hypr pr adj launch
+hypr pr adj launch: 21,21 1558x958 maxmode=0
+== hypr pr adj display menu
+== hypr pr adj Adjust Window
+hypr pr adj after Adjust Window: 21,21 1558x958 maxmode=1
+--- hypr pr adj launch
+--- hypr pr adj display menu
+--- hypr pr adj Adjust Window
+    toplevel 43 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+
+total toplevel 43 (10.0.2.2:21118 - Remote Desktop - RustDesk): unset_maximized x1
+exit=0 13:13:17
