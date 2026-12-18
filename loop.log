@@ -28,3 +28,5 @@
 == 100-kde-adj end 13:29:45
 == 110-gnome-setup start 13:29:47
 == 110-gnome-setup end 13:32:20
+== 120-gnome-tests start 13:32:22
+== 120-gnome-tests end 13:42:19

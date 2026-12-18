@@ -1,0 +1,480 @@
+
+install: cannot create regular file '/tmp/e2e/trace-gnome-base-main.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+== gnome base main launch1
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome base main launch1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+== gnome base main click1 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome base main after click1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+== gnome base main click2 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome base main after click2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+== gnome base main click3 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome base main after click3: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+== gnome base main double-click at 0,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome base main after double-click: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+== gnome base main close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+== gnome base main launch2
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome base main launch2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+== gnome base main close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-gnome-base-main.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gnome-base-main.log'
+gzip: /home/runner/w/out/trace-gnome-base-main.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-gnome-pr-main.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+== gnome pr main launch1
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome pr main launch1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+== gnome pr main click1 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome pr main after click1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+== gnome pr main click2 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome pr main after click2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+== gnome pr main click3 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome pr main after click3: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+== gnome pr main double-click at 0,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome pr main after double-click: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+== gnome pr main close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+== gnome pr main launch2
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '^RustDesk$'
+gnome pr main launch2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+== gnome pr main close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-gnome-pr-main.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gnome-pr-main.log'
+gzip: /home/runner/w/out/trace-gnome-pr-main.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-gnome-base-file-transfer.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+== gnome base file-transfer launch1
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome base file-transfer launch1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+== gnome base file-transfer click1 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome base file-transfer after click1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+== gnome base file-transfer click2 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome base file-transfer after click2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+== gnome base file-transfer click3 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome base file-transfer after click3: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+== gnome base file-transfer double-click at 0,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome base file-transfer after double-click: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+== gnome base file-transfer close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+== gnome base file-transfer launch2
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome base file-transfer launch2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+== gnome base file-transfer close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-gnome-base-file-transfer.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gnome-base-file-transfer.log'
+gzip: /home/runner/w/out/trace-gnome-base-file-transfer.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-gnome-pr-file-transfer.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+== gnome pr file-transfer launch1
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome pr file-transfer launch1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+== gnome pr file-transfer click1 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome pr file-transfer after click1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+== gnome pr file-transfer click2 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome pr file-transfer after click2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+== gnome pr file-transfer click3 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome pr file-transfer after click3: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+== gnome pr file-transfer double-click at 0,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome pr file-transfer after double-click: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+== gnome pr file-transfer close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+== gnome pr file-transfer launch2
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'File'
+gnome pr file-transfer launch2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+== gnome pr file-transfer close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-gnome-pr-file-transfer.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gnome-pr-file-transfer.log'
+gzip: /home/runner/w/out/trace-gnome-pr-file-transfer.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-gnome-base-connect.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+== gnome base connect launch1
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base connect launch1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+== gnome base connect click1 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base connect after click1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+== gnome base connect click2 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base connect after click2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+== gnome base connect click3 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base connect after click3: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+== gnome base connect double-click at 0,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base connect after double-click: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+== gnome base connect close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+== gnome base connect launch2
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base connect launch2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+== gnome base connect close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-gnome-base-connect.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gnome-base-connect.log'
+gzip: /home/runner/w/out/trace-gnome-base-connect.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-gnome-pr-connect.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+== gnome pr connect launch1
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr connect launch1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+== gnome pr connect click1 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr connect after click1: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+== gnome pr connect click2 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr connect after click2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+== gnome pr connect click3 at -41,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr connect after click3: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+== gnome pr connect double-click at 0,14
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr connect after double-click: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+== gnome pr connect close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+== gnome pr connect launch2
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr connect launch2: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+== gnome pr connect close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-gnome-pr-connect.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gnome-pr-connect.log'
+gzip: /home/runner/w/out/trace-gnome-pr-connect.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-gnome-base-adj.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-base-adj.log: No such file or directory
+== gnome base adj launch
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-base-adj.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base adj launch: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-adj.log: No such file or directory
+== gnome base adj maximize
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base adj after maximize: , x 
+bash: line 1: /tmp/e2e/trace-gnome-base-adj.log: No such file or directory
+== gnome base adj display menu
+bash: line 1: /tmp/e2e/trace-gnome-base-adj.log: No such file or directory
+== gnome base adj Adjust Window
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome base adj after Adjust Window: , x 
+scp: /tmp/e2e/trace-gnome-base-adj.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gnome-base-adj.log'
+gzip: /home/runner/w/out/trace-gnome-base-adj.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-gnome-pr-adj.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-gnome-pr-adj.log: No such file or directory
+== gnome pr adj launch
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-gnome-pr-adj.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr adj launch: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-adj.log: No such file or directory
+== gnome pr adj maximize
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr adj after maximize: , x 
+bash: line 1: /tmp/e2e/trace-gnome-pr-adj.log: No such file or directory
+== gnome pr adj display menu
+bash: line 1: /tmp/e2e/trace-gnome-pr-adj.log: No such file or directory
+== gnome pr adj Adjust Window
+Traceback (most recent call last):
+  File "/usr/local/bin/e2e-gwin", line 13, in <module>
+    'm: (typeof w.is_maximized === "function" ? w.is_maximized() : w.get_maximized())}; })') % int(sys.argv[1])
+                                                                                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Remote'
+gnome pr adj after Adjust Window: , x 
+scp: /tmp/e2e/trace-gnome-pr-adj.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-gnome-pr-adj.log'
+gzip: /home/runner/w/out/trace-gnome-pr-adj.log: No such file or directory
+exit=0 13:42:19
