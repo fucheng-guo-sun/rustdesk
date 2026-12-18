@@ -1,0 +1,14 @@
+--- gauto base main launch1
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x568, 5 states
+    toplevel 36 (rustdesk): configure 800x568, 6 states
+    toplevel 36 (rustdesk): -> unset_maximized
+    toplevel 36 (rustdesk): configure 715x536, 1 states
+--- gauto base main launch2
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x568, 5 states
+    toplevel 36 (rustdesk): configure 800x568, 6 states
+    toplevel 36 (rustdesk): -> unset_maximized
+    toplevel 36 (rustdesk): configure 715x536, 1 states
+
+total toplevel 36 (RustDesk): unset_maximized x2

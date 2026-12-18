@@ -1,0 +1,25 @@
+modes: [(800, 600), (1024, 768), (1280, 768), (1280, 960), (1280, 1024), (1360, 768), (1400, 1050), (1440, 900), (1600, 1000), (1600, 1200), (1680, 1050), (1792, 1344), (1856, 1392), (1920, 1080), (1920, 1200), (1920, 1440), (2048, 1152), (2560, 1080), (3840, 2160), (4096, 2160), (5120, 2160)]
+applied Virtual-1 800x600@60.317
+[800,600]
+== gauto base main launch1
+gauto base launch1: 0,32 715x536 max=false
+== gauto base main launch2
+gauto base launch2: 0,32 640x400 max=false
+--- gauto base main launch1
+    toplevel 36 (rustdesk): -> unset_maximized
+--- gauto base main launch2
+    toplevel 36 (rustdesk): -> unset_maximized
+
+total toplevel 36 (RustDesk): unset_maximized x2
+== gauto pr main launch1
+gauto pr launch1: 0,32 800x568 max=true
+== gauto pr main launch2
+gauto pr launch2: 0,32 640x400 max=false
+--- gauto pr main launch1
+--- gauto pr main launch2
+    toplevel 36 (rustdesk): -> unset_maximized
+
+total toplevel 36 (RustDesk): unset_maximized x1
+modes: [(800, 600), (1024, 768), (1280, 768), (1280, 960), (1280, 1024), (1360, 768), (1400, 1050), (1440, 900), (1600, 1000), (1600, 1200), (1680, 1050), (1792, 1344), (1856, 1392), (1920, 1080), (1920, 1200), (1920, 1440), (2048, 1152), (2560, 1080), (3840, 2160), (4096, 2160), (5120, 2160)]
+applied Virtual-1 1600x1000@75.000
+exit=0 13:56:30
