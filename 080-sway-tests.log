@@ -1,0 +1,383 @@
+install: cannot create regular file '/tmp/e2e/trace-sway-base-main.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+== sway base main launch1
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base main launch1: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+== sway base main click1 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base main after click1: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+== sway base main click2 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base main after click2: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+== sway base main click3 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base main after click3: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+== sway base main double-click at 0,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base main after double-click: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+== sway base main close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+== sway base main launch2
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base main launch2: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+== sway base main close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-sway-base-main.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-sway-base-main.log'
+gzip: /home/runner/w/out/trace-sway-base-main.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-sway-pr-main.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+== sway pr main launch1
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr main launch1: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+== sway pr main click1 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr main after click1: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+== sway pr main click2 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr main after click2: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+== sway pr main click3 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr main after click3: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+== sway pr main double-click at 0,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr main after double-click: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+== sway pr main close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+== sway pr main launch2
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr main launch2: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+== sway pr main close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-sway-pr-main.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-sway-pr-main.log'
+gzip: /home/runner/w/out/trace-sway-pr-main.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-sway-base-file-transfer.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+== sway base file-transfer launch1
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base file-transfer launch1: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+== sway base file-transfer click1 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base file-transfer after click1: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+== sway base file-transfer click2 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base file-transfer after click2: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+== sway base file-transfer click3 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base file-transfer after click3: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+== sway base file-transfer double-click at 0,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base file-transfer after double-click: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+== sway base file-transfer close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+== sway base file-transfer launch2
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base file-transfer launch2: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+== sway base file-transfer close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-sway-base-file-transfer.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-sway-base-file-transfer.log'
+gzip: /home/runner/w/out/trace-sway-base-file-transfer.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-sway-pr-file-transfer.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+== sway pr file-transfer launch1
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr file-transfer launch1: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+== sway pr file-transfer click1 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr file-transfer after click1: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+== sway pr file-transfer click2 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr file-transfer after click2: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+== sway pr file-transfer click3 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr file-transfer after click3: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+== sway pr file-transfer double-click at 0,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr file-transfer after double-click: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+== sway pr file-transfer close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+== sway pr file-transfer launch2
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr file-transfer launch2: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+== sway pr file-transfer close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-sway-pr-file-transfer.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-sway-pr-file-transfer.log'
+gzip: /home/runner/w/out/trace-sway-pr-file-transfer.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-sway-base-connect.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+== sway base connect launch1
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base connect launch1: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+== sway base connect click1 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base connect after click1: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+== sway base connect click2 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base connect after click2: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+== sway base connect click3 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base connect after click3: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+== sway base connect double-click at 0,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base connect after double-click: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+== sway base connect close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+== sway base connect launch2
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base connect launch2: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+== sway base connect close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-sway-base-connect.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-sway-base-connect.log'
+gzip: /home/runner/w/out/trace-sway-base-connect.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-sway-pr-connect.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+== sway pr connect launch1
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr connect launch1: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+== sway pr connect click1 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr connect after click1: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+== sway pr connect click2 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr connect after click2: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+== sway pr connect click3 at -41,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr connect after click3: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+== sway pr connect double-click at 0,14
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr connect after double-click: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+== sway pr connect close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+== sway pr connect launch2
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr connect launch2: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+== sway pr connect close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+scp: /tmp/e2e/trace-sway-pr-connect.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-sway-pr-connect.log'
+gzip: /home/runner/w/out/trace-sway-pr-connect.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-sway-base-adj.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-base-adj.log: No such file or directory
+== sway base adj launch
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-base-adj.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base adj launch: , x 
+bash: line 1: /tmp/e2e/trace-sway-base-adj.log: No such file or directory
+== sway base adj display menu
+bash: line 1: /tmp/e2e/trace-sway-base-adj.log: No such file or directory
+== sway base adj Adjust Window
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway base adj after Adjust Window: , x 
+scp: /tmp/e2e/trace-sway-base-adj.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-sway-base-adj.log'
+gzip: /home/runner/w/out/trace-sway-base-adj.log: No such file or directory
+install: cannot create regular file '/tmp/e2e/trace-sway-pr-adj.log': No such file or directory
+bash: line 1: /tmp/e2e/trace-sway-pr-adj.log: No such file or directory
+== sway pr adj launch
+cat: /tmp/e2e/pw: No such file or directory
+/usr/local/bin/e2e-launch: line 9: /tmp/e2e/trace-sway-pr-adj.log: No such file or directory
+cat: /tmp/e2e/rd.pid: No such file or directory
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr adj launch: , x 
+bash: line 1: /tmp/e2e/trace-sway-pr-adj.log: No such file or directory
+== sway pr adj display menu
+bash: line 1: /tmp/e2e/trace-sway-pr-adj.log: No such file or directory
+== sway pr adj Adjust Window
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+sway pr adj after Adjust Window: , x 
+scp: /tmp/e2e/trace-sway-pr-adj.log: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/w/src/e2e/i17703/analyze.py", line 17, in <module>
+    for line in open(sys.argv[1], errors="replace"):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/w/out/trace-sway-pr-adj.log'
+gzip: /home/runner/w/out/trace-sway-pr-adj.log: No such file or directory
+exit=0 13:25:08
