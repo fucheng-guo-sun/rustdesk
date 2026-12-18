@@ -1,0 +1,17 @@
+--- gnome pr connect launch1
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x600, 1 states
+    toplevel 46 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 0x0, 0 states
+    toplevel 46 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1300x740, 1 states
+--- gnome pr connect click1 at 1409,160
+--- gnome pr connect click2 at 1409,160
+--- gnome pr connect click3 at 1409,160
+--- gnome pr connect double-click at 800,160
+--- gnome pr connect close1
+--- gnome pr connect launch2
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x600, 1 states
+    toplevel 49 (10.0.2.2:21118@ip-10-0-137-151 - Remote Desktop - RustDesk): configure 0x0, 0 states
+    toplevel 49 (10.0.2.2:21118@ip-10-0-137-151 - Remote Desktop - RustDesk): configure 1300x740, 1 states
+--- gnome pr connect close2
+

@@ -1,0 +1,27 @@
+--- gnome pr file-transfer launch1
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x600, 1 states
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): configure 0x0, 0 states
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1300x740, 1 states
+--- gnome pr file-transfer click1 at 1409,160
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> set_maximized
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1600x968, 6 states
+--- gnome pr file-transfer click2 at 1559,46
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1300x740, 1 states
+--- gnome pr file-transfer click3 at 1409,160
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> set_maximized
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1600x968, 6 states
+--- gnome pr file-transfer double-click at 800,46
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1300x740, 1 states
+--- gnome pr file-transfer close1
+--- gnome pr file-transfer launch2
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x600, 1 states
+    toplevel 46 (10.0.2.2:21118@ip-10-0-137-151 - File Transfer - RustDesk): configure 0x0, 0 states
+    toplevel 46 (10.0.2.2:21118@ip-10-0-137-151 - File Transfer - RustDesk): configure 1300x740, 1 states
+--- gnome pr file-transfer close2
+
+total toplevel 46 (10.0.2.2:21118@ip-10-0-137-151 - File Transfer - RustDesk): set_maximized x2
+total toplevel 46 (10.0.2.2:21118@ip-10-0-137-151 - File Transfer - RustDesk): unset_maximized x2

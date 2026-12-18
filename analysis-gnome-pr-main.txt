@@ -1,0 +1,23 @@
+--- gnome pr main launch1
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x600, 1 states
+--- gnome pr main click1 at 1159,230
+    toplevel 36 (RustDesk): -> set_maximized
+    toplevel 36 (RustDesk): configure 1600x968, 6 states
+--- gnome pr main click2 at 1559,46
+    toplevel 36 (RustDesk): -> unset_maximized
+    toplevel 36 (RustDesk): configure 800x600, 1 states
+--- gnome pr main click3 at 1159,230
+    toplevel 36 (RustDesk): -> set_maximized
+    toplevel 36 (RustDesk): configure 1600x968, 6 states
+--- gnome pr main double-click at 800,46
+    toplevel 36 (RustDesk): -> unset_maximized
+    toplevel 36 (RustDesk): configure 800x600, 1 states
+--- gnome pr main close1
+--- gnome pr main launch2
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x600, 1 states
+--- gnome pr main close2
+
+total toplevel 36 (RustDesk): set_maximized x2
+total toplevel 36 (RustDesk): unset_maximized x2

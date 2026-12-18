@@ -1,0 +1,188 @@
+
+== gnome base main launch1
+gnome base main launch1: 400,216 800x600 max=false
+== gnome base main click1 at 1159,230
+gnome base main after click1: 0,32 1600x968 max=true
+== gnome base main click2 at 1559,46
+gnome base main after click2: 400,216 800x600 max=false
+== gnome base main click3 at 1159,230
+gnome base main after click3: 0,32 1600x968 max=true
+== gnome base main double-click at 800,46
+gnome base main after double-click: 400,216 800x600 max=false
+== gnome base main close1
+== gnome base main launch2
+gnome base main launch2: 400,216 800x600 max=false
+== gnome base main close2
+--- gnome base main launch1
+--- gnome base main click1 at 1159,230
+    toplevel 36 (RustDesk): -> set_maximized
+--- gnome base main click2 at 1559,46
+    toplevel 36 (RustDesk): -> unset_maximized
+--- gnome base main click3 at 1159,230
+    toplevel 36 (RustDesk): -> set_maximized
+--- gnome base main double-click at 800,46
+    toplevel 36 (RustDesk): -> unset_maximized
+--- gnome base main close1
+--- gnome base main launch2
+--- gnome base main close2
+
+total toplevel 36 (RustDesk): set_maximized x2
+total toplevel 36 (RustDesk): unset_maximized x2
+== gnome pr main launch1
+gnome pr main launch1: 400,216 800x600 max=false
+== gnome pr main click1 at 1159,230
+gnome pr main after click1: 0,32 1600x968 max=true
+== gnome pr main click2 at 1559,46
+gnome pr main after click2: 400,216 800x600 max=false
+== gnome pr main click3 at 1159,230
+gnome pr main after click3: 0,32 1600x968 max=true
+== gnome pr main double-click at 800,46
+gnome pr main after double-click: 400,216 800x600 max=false
+== gnome pr main close1
+== gnome pr main launch2
+gnome pr main launch2: 400,216 800x600 max=false
+== gnome pr main close2
+--- gnome pr main launch1
+--- gnome pr main click1 at 1159,230
+    toplevel 36 (RustDesk): -> set_maximized
+--- gnome pr main click2 at 1559,46
+    toplevel 36 (RustDesk): -> unset_maximized
+--- gnome pr main click3 at 1159,230
+    toplevel 36 (RustDesk): -> set_maximized
+--- gnome pr main double-click at 800,46
+    toplevel 36 (RustDesk): -> unset_maximized
+--- gnome pr main close1
+--- gnome pr main launch2
+--- gnome pr main close2
+
+total toplevel 36 (RustDesk): set_maximized x2
+total toplevel 36 (RustDesk): unset_maximized x2
+== gnome base file-transfer launch1
+gnome base file-transfer launch1: 150,146 1300x740 max=false
+== gnome base file-transfer click1 at 1409,160
+gnome base file-transfer after click1: 0,32 1600x968 max=true
+== gnome base file-transfer click2 at 1559,46
+gnome base file-transfer after click2: 150,146 1300x740 max=false
+== gnome base file-transfer click3 at 1409,160
+gnome base file-transfer after click3: 0,32 1600x968 max=true
+== gnome base file-transfer double-click at 800,46
+gnome base file-transfer after double-click: 150,146 1300x740 max=false
+== gnome base file-transfer close1
+== gnome base file-transfer launch2
+gnome base file-transfer launch2: 150,146 1300x740 max=false
+== gnome base file-transfer close2
+--- gnome base file-transfer launch1
+--- gnome base file-transfer click1 at 1409,160
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> set_maximized
+--- gnome base file-transfer click2 at 1559,46
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+--- gnome base file-transfer click3 at 1409,160
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> set_maximized
+--- gnome base file-transfer double-click at 800,46
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+--- gnome base file-transfer close1
+--- gnome base file-transfer launch2
+--- gnome base file-transfer close2
+
+total toplevel 46 (10.0.2.2:21118@ip-10-0-137-151 - File Transfer - RustDesk): set_maximized x2
+total toplevel 46 (10.0.2.2:21118@ip-10-0-137-151 - File Transfer - RustDesk): unset_maximized x2
+== gnome pr file-transfer launch1
+gnome pr file-transfer launch1: 150,146 1300x740 max=false
+== gnome pr file-transfer click1 at 1409,160
+gnome pr file-transfer after click1: 0,32 1600x968 max=true
+== gnome pr file-transfer click2 at 1559,46
+gnome pr file-transfer after click2: 150,146 1300x740 max=false
+== gnome pr file-transfer click3 at 1409,160
+gnome pr file-transfer after click3: 0,32 1600x968 max=true
+== gnome pr file-transfer double-click at 800,46
+gnome pr file-transfer after double-click: 150,146 1300x740 max=false
+== gnome pr file-transfer close1
+== gnome pr file-transfer launch2
+gnome pr file-transfer launch2: 150,146 1300x740 max=false
+== gnome pr file-transfer close2
+--- gnome pr file-transfer launch1
+--- gnome pr file-transfer click1 at 1409,160
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> set_maximized
+--- gnome pr file-transfer click2 at 1559,46
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+--- gnome pr file-transfer click3 at 1409,160
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> set_maximized
+--- gnome pr file-transfer double-click at 800,46
+    toplevel 46 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+--- gnome pr file-transfer close1
+--- gnome pr file-transfer launch2
+--- gnome pr file-transfer close2
+
+total toplevel 46 (10.0.2.2:21118@ip-10-0-137-151 - File Transfer - RustDesk): set_maximized x2
+total toplevel 46 (10.0.2.2:21118@ip-10-0-137-151 - File Transfer - RustDesk): unset_maximized x2
+== gnome base connect launch1
+gnome base connect launch1: 150,146 1300x740 max=false
+== gnome base connect click1 at 1409,160
+gnome base connect after click1: 150,146 1300x740 max=false
+== gnome base connect click2 at 1409,160
+gnome base connect after click2: 150,146 1300x740 max=false
+== gnome base connect click3 at 1409,160
+gnome base connect after click3: 150,146 1300x740 max=false
+== gnome base connect double-click at 800,160
+gnome base connect after double-click: 150,146 1300x740 max=false
+== gnome base connect close1
+== gnome base connect launch2
+gnome base connect launch2: 150,146 1300x740 max=false
+== gnome base connect close2
+--- gnome base connect launch1
+--- gnome base connect click1 at 1409,160
+--- gnome base connect click2 at 1409,160
+--- gnome base connect click3 at 1409,160
+--- gnome base connect double-click at 800,160
+--- gnome base connect close1
+--- gnome base connect launch2
+--- gnome base connect close2
+
+== gnome pr connect launch1
+gnome pr connect launch1: 150,146 1300x740 max=false
+== gnome pr connect click1 at 1409,160
+gnome pr connect after click1: 150,146 1300x740 max=false
+== gnome pr connect click2 at 1409,160
+gnome pr connect after click2: 150,146 1300x740 max=false
+== gnome pr connect click3 at 1409,160
+gnome pr connect after click3: 150,146 1300x740 max=false
+== gnome pr connect double-click at 800,160
+gnome pr connect after double-click: 150,146 1300x740 max=false
+== gnome pr connect close1
+== gnome pr connect launch2
+gnome pr connect launch2: 150,146 1300x740 max=false
+== gnome pr connect close2
+--- gnome pr connect launch1
+--- gnome pr connect click1 at 1409,160
+--- gnome pr connect click2 at 1409,160
+--- gnome pr connect click3 at 1409,160
+--- gnome pr connect double-click at 800,160
+--- gnome pr connect close1
+--- gnome pr connect launch2
+--- gnome pr connect close2
+
+== gnome base adj launch
+gnome base adj launch: 150,146 1300x740 max=false
+== gnome base adj maximize
+gnome base adj after maximize: 150,146 1300x740 max=false
+== gnome base adj display menu
+== gnome base adj Adjust Window
+gnome base adj after Adjust Window: 150,146 1300x740 max=false
+--- gnome base adj launch
+--- gnome base adj maximize
+--- gnome base adj display menu
+--- gnome base adj Adjust Window
+
+== gnome pr adj launch
+gnome pr adj launch: 150,146 1300x740 max=false
+== gnome pr adj maximize
+gnome pr adj after maximize: 150,146 1300x740 max=false
+== gnome pr adj display menu
+== gnome pr adj Adjust Window
+gnome pr adj after Adjust Window: 150,146 1300x740 max=false
+--- gnome pr adj launch
+--- gnome pr adj maximize
+--- gnome pr adj display menu
+--- gnome pr adj Adjust Window
+
+exit=0 13:54:28

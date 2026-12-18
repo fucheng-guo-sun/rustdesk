@@ -1,0 +1,9 @@
+--- gnome base adj launch
+    toplevel 36 (rustdesk): configure 0x0, 0 states
+    toplevel 36 (rustdesk): configure 800x600, 1 states
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 0x0, 0 states
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1300x740, 1 states
+--- gnome base adj maximize
+--- gnome base adj display menu
+--- gnome base adj Adjust Window
+

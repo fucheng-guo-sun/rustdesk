@@ -32,3 +32,5 @@
 == 120-gnome-tests end 13:42:19
 == 130-gnome-auto start 13:42:20
 == 130-gnome-auto end 13:44:21
+== 140-gnome-tests2 start 13:44:32
+== 140-gnome-tests2 end 13:54:28
