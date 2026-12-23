@@ -1,0 +1,67 @@
+# Throwaway: the fork's unit tests for the crates the port touches, on the base and on the port, and the
+# tests the port brings run against the base's library code.
+name: webrtc-opt unit tests
+
+on:
+  push:
+    branches: [e2e/webrtc-opt-runner]
+    paths: [e2e/webrtc-opt/UNIT]
+
+permissions:
+  contents: read
+
+env:
+  BASE: 4d90f48a4531dbb78a05709949c1377422c9b83f
+  PORT: bbd546b73ca190fbf7f03b4b62c693ace6fb2c54
+
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Machine
+        run: |
+          uname -a
+          rustc --version
+
+      - name: Unit tests
+        run: |
+          set -uo pipefail
+          git clone -q https://github.com/rustdesk-org/webrtc fork
+          cd fork
+          git fetch -q origin "$PORT"
+          run() { # run <label> <cargo test arguments...>
+            local label=$1; shift
+            cargo test --locked "$@" > ../out.txt 2>&1
+            local rc=$?
+            echo "RESULT $label exit=$rc $(grep -E '^test result' ../out.txt | head -n 1)"
+            grep -E '^test .* FAILED|panicked at' ../out.txt | head -n 20
+            return 0
+          }
+          for v in base port; do
+            if [ $v = base ]; then git checkout -q -f "$BASE"; else git checkout -q -f "$PORT"; fi
+            run "$v webrtc-dtls" -p webrtc-dtls --lib
+            run "$v webrtc-sctp" -p webrtc-sctp --lib
+            run "$v webrtc" -p webrtc --lib
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              run "$v webrtc-dtls round $i" -p webrtc-dtls --lib
+              run "$v webrtc-sctp round $i" -p webrtc-sctp --lib
+            done
+          done
+          echo "== the port's tests against the base's library code"
+          git checkout -q -f "$PORT"
+          git checkout -q "$BASE" -- dtls/src/conn/mod.rs sctp/src/association/mod.rs
+          sed -i.bak '/app_data_writes: RwLock::new(()),/d' dtls/src/conn/conn_test.rs
+          for i in 1 2 3 4 5; do
+            for t in test_application_data_write_timeout_cancels_record test_concurrent_application_data_writers test_close_waits_for_application_data_in_flight; do
+              run "base-code $t round $i" -p webrtc-dtls --lib "$t"
+            done
+            run "base-code test_assoc_write_loop_sends_data_chunks_in_tsn_order round $i" -p webrtc-sctp --lib test_assoc_write_loop_sends_data_chunks_in_tsn_order
+          done
