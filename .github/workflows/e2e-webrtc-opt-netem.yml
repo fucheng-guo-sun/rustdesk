@@ -43,7 +43,7 @@ jobs:
           rustc --version
           python3 -c 'import os, platform; print(platform.platform(), os.cpu_count(), "CPUs")'
 
-      - name: Build the four variants
+      - name: Build the variants
         run: |
           set -euo pipefail
           git clone -q https://github.com/rustdesk-org/webrtc fork
@@ -69,6 +69,15 @@ jobs:
           git checkout -q -f "$PORT"
           git apply ../e2e/webrtc-opt/q64.patch
           build d
+          # experiments: e = b, f = a, each with the DTLS replay window at 8192 records instead of 64
+          rw() { sed -i 's/DEFAULT_REPLAY_PROTECTION_WINDOW: usize = 64;/DEFAULT_REPLAY_PROTECTION_WINDOW: usize = 8192;/' dtls/src/conn/mod.rs; grep -q 'DEFAULT_REPLAY_PROTECTION_WINDOW: usize = 8192;' dtls/src/conn/mod.rs; }
+          git checkout -q -f "$PORT"
+          rw
+          build e
+          git checkout -q -f "$BASE"
+          git checkout -q "$PORT" -- examples/Cargo.toml examples/examples/rd-throughput
+          rw
+          build f
           ls -la ../bin
 
       - name: Weak-network profiles
@@ -86,12 +95,13 @@ jobs:
             grep "\"tag\": \"$tag\"" bench.jsonl > "$tag.jsonl" || true
             echo "== $tag"; python3 $R/stats.py "$tag.jsonl" variant mbps cpu_ms_per_mb wall || true
           }
-          prof jit-loss 3 8 2 "delay 50ms 10ms loss 3%" a b c d
-          prof jit-only 2 8 2 "delay 50ms 10ms" a b c d
-          prof loss-only 2 8 2 "delay 50ms loss 3%" a b c d
-          prof rate-jit-loss 2 8 2 "rate 100mbit delay 50ms 10ms loss 3%" a b c d
-          prof jit-loss-w1 2 8 1 "delay 50ms 10ms loss 3%" a b c d
-          prof jit5-loss1 2 8 2 "delay 30ms 5ms loss 1%" a b c d
+          prof jit-loss 3 8 2 "delay 50ms 10ms loss 3%" a b e f c d
+          prof jit-only 2 8 2 "delay 50ms 10ms" a b e f
+          prof loss-only 2 8 2 "delay 50ms loss 3%" a b e f
+          prof rate-jit-loss 2 8 2 "rate 100mbit delay 50ms 10ms loss 3%" a b e f c
+          prof jit5-loss1 2 8 2 "delay 30ms 5ms loss 1%" a b e f c
+          prof jit-loss-w1 2 8 1 "delay 50ms 10ms loss 3%" a b
+          prof clean 3 128 2 "delay 0ms" a b e f
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
