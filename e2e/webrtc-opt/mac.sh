@@ -63,6 +63,13 @@ typ() { # typ <snapshot before>: transports logged since
   out=${out% }; echo "${out:-none}"
 }
 
+# Make the controller's window the key window with a click on its title bar, which the session does not
+# forward. Pointer moves and Cmd+W only reach the key window; on the runner Finder stays in front otherwise.
+activate() {
+  local w; w=$("$INP" win $(ctlpids)); [ -z "$w" ] && return 1
+  set -- $w
+  "$INP" click $(($1 + $3 / 2)) $(($2 + 14)); sleep 1
+}
 killctl() { local p; for p in $(ctlpids); do kill -9 "$p" 2>/dev/null; done; sleep 2; }
 killhost() { local p; for p in $(hostpids); do kill -9 "$p" 2>/dev/null; done; sleep 3; }
 # closectl <secs>: close the controller's window as a user would (Cmd+W). Sets CLOSED to gone (its processes
@@ -72,6 +79,7 @@ closectl() {
   p=$(ctlpids | head -1)
   [ -n "$p" ] && osascript -e "tell application \"System Events\" to set frontmost of (first process whose unix id is $p) to true" > /dev/null 2>&1
   sleep 1
+  activate
   "$INP" cmdw
   CLOSED=window-open
   for _ in $(seq $(($1 * 2))); do
@@ -133,6 +141,7 @@ session_ok() { # session_ok <result name> [required transport]
 pointer_check() { # pointer_check <result name> <yes|no: a session is open>
   local w cx=500 cy=400 x y p moved=no detail= d
   if [ "$2" = yes ]; then
+    activate
     w=$("$INP" win $(ctlpids))
     if [ -z "$w" ]; then res FAIL "$1" "no controller window"; return; fi
     set -- "$1" "$2" $w
