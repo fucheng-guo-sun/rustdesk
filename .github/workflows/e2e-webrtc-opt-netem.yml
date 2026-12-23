@@ -1,0 +1,101 @@
+# Throwaway: the fork's rd-throughput example on GitHub-hosted runners, for four builds of the fork:
+#   a = the fork's base with only the example added, b = the port of upstream #941 and #983,
+#   c = the fork's PR #1 rebased onto the same base, d = b with the DTLS receive queue at 64 (experiment).
+# Shared virtual machines: the figures compare builds on one runner, they are not absolute.
+name: webrtc-opt weak network
+
+on:
+  push:
+    branches: [e2e/webrtc-opt-runner]
+    paths: [e2e/webrtc-opt/NETEM]
+
+permissions:
+  contents: read
+
+env:
+  BASE: 4d90f48a4531dbb78a05709949c1377422c9b83f
+  PORT: bbd546b73ca190fbf7f03b4b62c693ace6fb2c54
+  PR1: 6fe1e4f34e3a077ae0531a606f3844c85192361e
+  PR1_BASE: 49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63
+  TREE_A: b50f2d0bd98dd9ca7f0d0ec1f48e8cc1857c252d
+  TREE_C: 5fe9856902adaf57a50f6837dedaaf37452f5a56
+
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 200
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/webrtc-opt
+
+      - name: Machine
+        run: |
+          uname -a
+          rustc --version
+          python3 -c 'import os, platform; print(platform.platform(), os.cpu_count(), "CPUs")'
+
+      - name: Build the four variants
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/rustdesk-org/webrtc fork
+          cd fork
+          git fetch -q origin "$PORT" "refs/pull/1/head:refs/heads/pr1"
+          test "$(git rev-parse pr1)" = "$PR1"
+          mkdir -p ../bin
+          build() {
+            cargo build --locked --release -p examples --example rd-throughput 2>&1 | tail -n 2
+            x=; [ -f target/release/examples/rd-throughput.exe ] && x=.exe
+            cp -f "target/release/examples/rd-throughput$x" "../bin/rd-throughput-$1$x"
+          }
+          git checkout -q -f "$BASE"
+          git checkout -q "$PORT" -- examples/Cargo.toml examples/examples/rd-throughput
+          test "$(git write-tree)" = "$TREE_A"
+          build a
+          git checkout -q -f "$PORT"
+          build b
+          git checkout -q -f --detach pr1
+          git -c user.name=e2e -c user.email=e2e@example.invalid rebase -q --onto "$BASE" "$PR1_BASE"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$TREE_C"
+          build c
+          git checkout -q -f "$PORT"
+          git apply ../e2e/webrtc-opt/q64.patch
+          build d
+          ls -la ../bin
+
+      - name: Weak-network profiles
+        run: |
+          set -u
+          R=e2e/webrtc-opt
+          sudo modprobe sch_netem || true
+          prof() { # prof TAG ROUNDS MIB WORKERS "NETEM SPEC" VARIANTS...
+            local tag=$1 rounds=$2 mib=$3 workers=$4 spec=$5; shift 5
+            sudo tc qdisc del dev lo root 2> /dev/null || true
+            sudo tc qdisc add dev lo root netem $spec
+            tc qdisc show dev lo | head -n 1
+            python3 $R/rbench.py bin bench.jsonl "$tag" "$rounds" "$mib" "$workers" 0 "$@" || true
+            sudo tc qdisc del dev lo root 2> /dev/null || true
+            grep "\"tag\": \"$tag\"" bench.jsonl > "$tag.jsonl" || true
+            echo "== $tag"; python3 $R/stats.py "$tag.jsonl" variant mbps cpu_ms_per_mb wall || true
+          }
+          prof jit-loss 3 8 2 "delay 50ms 10ms loss 3%" a b c d
+          prof jit-only 2 8 2 "delay 50ms 10ms" a b c d
+          prof loss-only 2 8 2 "delay 50ms loss 3%" a b c d
+          prof rate-jit-loss 2 8 2 "rate 100mbit delay 50ms 10ms loss 3%" a b c d
+          prof jit-loss-w1 2 8 1 "delay 50ms 10ms loss 3%" a b c d
+          prof jit5-loss1 2 8 2 "delay 30ms 5ms loss 1%" a b c d
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: netem-${{ matrix.os }}
+          path: bench.jsonl
+          retention-days: 3
