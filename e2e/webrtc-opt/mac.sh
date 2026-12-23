@@ -80,10 +80,13 @@ closectl() {
   [ -n "$p" ] && osascript -e "tell application \"System Events\" to set frontmost of (first process whose unix id is $p) to true" > /dev/null 2>&1
   sleep 1
   activate
-  "$INP" cmdw
+  # the red button of the title bar, as a user closes a window; Cmd+W as a second try
+  local w n=0; w=$("$INP" win $(ctlpids))
+  if [ -n "$w" ]; then set -- "$1" $w; "$INP" click $(($2 + 14)) $(($3 + 14)); fi
   CLOSED=window-open
   for _ in $(seq $(($1 * 2))); do
     if [ -z "$(ctlpids)" ]; then CLOSED=gone; return 0; fi
+    n=$((n + 1)); [ $n = 10 ] && "$INP" cmdw
     sleep 0.5
   done
   if [ -z "$("$INP" win $(ctlpids))" ] || [ "$(field "$(snap)" 8)" -gt "$(field "$s0" 8)" ]; then CLOSED=window-closed; fi
@@ -155,7 +158,8 @@ pointer_check() { # pointer_check <result name> <yes|no: a session is open>
     detail="${detail}placed ($((x + 1)),$y) found (${p% *},${p#* }); "
     if [ $(( ${p% *} - x - 1 )) -gt 4 ] || [ $(( x + 1 - ${p% *} )) -gt 4 ] || [ $(( ${p#* } - y )) -gt 4 ] || [ $(( y - ${p#* } )) -gt 4 ]; then moved=yes; break; fi
   done
-  res "$(verdict $moved "$2")" "$1" "pointer moved by the host: $moved; $detail"
+  if [ "${WARMUP:-0}" = 1 ]; then res INFO "$1" "pointer moved by the host: $moved; $detail"
+  else res "$(verdict $moved "$2")" "$1" "pointer moved by the host: $moved; $detail"; fi
 }
 # The file-transfer window starts a saved job by itself when the peer file holds one with auto_start.
 seed_job() { # seed_job <down|up> <path on the host> <path on the controller>
@@ -289,6 +293,9 @@ transport webrtc
 restarthost "$PRBIN"
 KEEP=1 attempt 03-webrtc "$PRBIN" 60
 session_ok "3a WebRTC, PR controller -> PR host" WebRTC
+# The first input an unsigned build receives on a runner is lost (macOS asks about it once): send some, wait.
+WARMUP=1 pointer_check "3b0 first input after the host's start (not judged)" yes
+sleep 12
 pointer_check "3b WebRTC, pointer input reaches the host" yes
 shot 03-webrtc-after-input
 killctl; sleep 12

@@ -73,7 +73,9 @@ jobs:
 
       - name: Sessions
         shell: pwsh
-        run: ./e2e/webrtc-opt/win.ps1 -Pr "${{ runner.temp }}\pr" -OldMsi "${{ runner.temp }}\old.msi" -Secret "${{ runner.temp }}\s\secret.txt" -Out "${{ runner.temp }}\out" -XSha ((Get-Content ./e2e/webrtc-opt/xhost.sha256 -ErrorAction SilentlyContinue | Select-Object -First 1) + '').Trim() -Tag "win-$env:GITHUB_RUN_ID"
+        env:
+          WAN_ONLY: ${{ contains(github.event.head_commit.message, '[wan-only]') && '1' || '0' }}
+        run: ./e2e/webrtc-opt/win.ps1 -Pr "${{ runner.temp }}\pr" -OldMsi "${{ runner.temp }}\old.msi" -Secret "${{ runner.temp }}\s\secret.txt" -Out "${{ runner.temp }}\out" -XSha ((Get-Content ./e2e/webrtc-opt/xhost.sha256 -ErrorAction SilentlyContinue | Select-Object -First 1) + '').Trim() -Tag "win-$env:GITHUB_RUN_ID" -WSha ((Get-Content ./e2e/webrtc-opt/xhost256.sha256 -ErrorAction SilentlyContinue | Select-Object -First 1) + '').Trim() -WanOnly:$($env:WAN_ONLY -eq '1')
 
       - name: Seal
         if: always()

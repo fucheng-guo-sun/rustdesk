@@ -2,7 +2,7 @@
 # the controller a second local account; they meet through a temporary rendezvous/relay server. The last
 # scenarios connect to a Linux host elsewhere. Prints no ID, address or password; everything else goes to
 # -Out, which leaves the runner encrypted.
-param([string]$Pr, [string]$OldMsi, [string]$Secret, [string]$Out, [string]$XSha = '', [string]$Tag = 'win')
+param([string]$Pr, [string]$OldMsi, [string]$Secret, [string]$Out, [string]$XSha = '', [string]$Tag = 'win', [string]$WSha = '', [switch]$WanOnly)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -TypeDefinition @'
@@ -353,6 +353,7 @@ try {
   if (-not $ip -or -not $key) { throw 'server address or key missing' }
   $xId = if ($lines.Count -ge 4) { $lines[2].Trim() } else { '' }
   $xPw = if ($lines.Count -ge 4) { $lines[3].Trim() } else { '' }
+  $xIdA = if ($lines.Count -ge 5) { $lines[4].Trim() } else { '' }
   $script:peerPw = 'Rd' + [guid]::NewGuid().ToString('N').Substring(0, 14)
   $script:ctlPw = 'Aa1!' + [guid]::NewGuid().ToString('N')
   $script:peerId = [string](Get-Random -Minimum 100000000 -Maximum 999999999)
@@ -394,6 +395,7 @@ try {
   Write-Utf8 "$ctlRoot\config\RustDesk_default.toml" $defaults
   Set-Transport 'tcp'
 
+  if (-not $WanOnly) {
   $ok = Start-Peer $prExe
   Res (Verdict $ok) '0 registration' $(if ($ok) { 'the PR host registered with the rendezvous server' } else { 'the PR host did not register with the rendezvous server' })
   Pointer-Check '0b pointer without a session (control)' $false
@@ -407,8 +409,10 @@ try {
   Session-Ok '2a forced relay, PR controller -> PR host' $a 'Relay'
   Xfer '2b forced relay, file host -> controller' $prExe 'down' 64 '--relay' -typ 'Relay'
   Xfer '2c forced relay, file controller -> host' $prExe 'up' 64 '--relay' -typ 'Relay'
+  }
 
   Set-Transport 'webrtc'
+  if (-not $WanOnly) {
   Restart-Peer $prExe
   $a = Attempt '03-webrtc' $prExe 60 -Keep
   Session-Ok '3a WebRTC, PR controller -> PR host' $a 'WebRTC'
@@ -468,6 +472,8 @@ try {
     Restart-Peer $prExe
   }
 
+  }
+
   # A Linux host on another machine, across the internet. The host logs the keys it receives and keeps the
   # uploaded file; both are checked there.
   if ($xId) {
@@ -514,6 +520,42 @@ try {
     $gone = Close-Ctl 20; Stop-Ctl; Start-Sleep 3
     $nojobs = (Snap)['nojobs'] -gt $s0['nojobs']
     Res (Verdict ($nojobs -and $used -eq 'WebRTC')) '10d WebRTC, file controller -> Linux host across the internet' "transport=$used; after $wait s the controller had no unfinished job: $nojobs; source sha256 $(Sha $src); the received file is checked on the host"
+
+    # The same 256 MiB file from a Linux host with the fork's base and from the one with the port, in turn:
+    # the sender differs, the receiver and the path (the internet between that machine and this runner) do not.
+    if ($xIdA -and $WSha) {
+      $best = 9999.0
+      foreach ($i in 1..5) {
+        $c = New-Object Net.Sockets.TcpClient; $sw = [Diagnostics.Stopwatch]::StartNew()
+        try { $c.Connect($ip, 41117); $ms = $sw.Elapsed.TotalMilliseconds; if ($ms -lt $best) { $best = $ms } } catch {} finally { $c.Close() }
+      }
+      Log "   TCP connect time to the Linux host's machine, best of 5: $([Math]::Round($best, 1)) ms"
+      foreach ($round in 1..3) {
+        $pair = @(@('base', $xIdA), @('port', $xId))
+        if ($round % 2 -eq 0) { [array]::Reverse($pair) }
+        foreach ($h in $pair) {
+          Target $h[1] $xPw 'Linux'
+          $dst = "$data\ctl\wan.bin"
+          Remove-Item $dst, "$dst.download", "$dst.digest" -Force -ErrorAction SilentlyContinue
+          Seed-Job $true '/work/data/f256.bin' $dst
+          $s0 = Snap
+          Start-Ctl $prExe 'file-transfer'
+          $t0 = $null; $t1 = $null; $deadline = (Get-Date).AddSeconds(600)
+          while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Milliseconds 100
+            if (-not $t0 -and (Test-Path "$dst.download")) { $t0 = Get-Date }
+            if (Test-Path $dst) { $t1 = Get-Date; if (-not $t0) { $t0 = $t1 }; break }
+          }
+          $used = Typ $s0; Start-Sleep 1
+          $secs = if ($t1) { [Math]::Round(($t1 - $t0).TotalSeconds, 1) } else { -1 }
+          $mbps = if ($t1 -and $secs -gt 0) { [Math]::Round(256 * 1.048576 / $secs, 1) } else { 0 }
+          $got = if (Test-Path "$dst.download") { [int]((Get-Item "$dst.download").Length / 1MB) } else { 0 }
+          $same = $t1 -and ((Sha $dst) -eq $WSha)
+          Stop-Ctl; Start-Sleep 10
+          Res (Verdict ([bool]$same -and $used -eq 'WebRTC')) "11 WebRTC, 256 MiB from the Linux host with the $($h[0]) build across the internet, round $round" "arrived=$([bool]$t1) sha256 equal=$([bool]$same) transport=$used, $secs s, $mbps MB/s$(if (-not $t1) { ", $got MiB had arrived after 600 s" })"
+        }
+      }
+    }
     Target $script:peerId $script:peerPw 'Windows'
   }
 } catch {
