@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     defaults:
@@ -37,31 +37,42 @@ jobs:
           git clone -q https://github.com/rustdesk-org/webrtc fork
           cd fork
           git fetch -q origin "$PORT"
-          run() { # run <label> <cargo test arguments...>
-            local label=$1; shift
-            cargo test --locked "$@" > ../out.txt 2>&1
+          git worktree add -q ../wt-base "$BASE"
+          git worktree add -q ../wt-port "$PORT"
+          run() { # run <dir> <label> <cargo test arguments...>: a test binary that does not end in 300 s is killed
+            local dir=$1 label=$2; shift 2
+            ( cd "$dir" && timeout -k 5 300 cargo test --locked "$@" ) > out.txt 2>&1
             local rc=$?
-            echo "RESULT $label exit=$rc $(grep -E '^test result' ../out.txt | head -n 1)"
-            grep -E '^test .* FAILED|panicked at' ../out.txt | head -n 20 || true
+            echo "RESULT $label exit=$rc $(grep -E '^test result' out.txt | head -n 1)"
+            grep -E '^test .* FAILED|panicked at' out.txt | head -n 20 || true
+            if [ $rc = 124 ] || [ $rc = 137 ]; then
+              grep -E '^test .* \.\.\. ' out.txt | awk '{print $2}' | sort > done.txt
+              ( cd "$dir" && cargo test --locked "$@" -- --list 2> /dev/null ) | sed -n 's/: test$//p' | sort > all.txt
+              echo "HUNG $label: no result for: $(comm -23 all.txt done.txt | tr '\n' ' ')"
+            fi
             return 0
           }
           for v in base port; do
-            if [ $v = base ]; then git checkout -q -f "$BASE"; else git checkout -q -f "$PORT"; fi
-            run "$v webrtc-dtls" -p webrtc-dtls --lib
-            run "$v webrtc-sctp" -p webrtc-sctp --lib
-            run "$v webrtc" -p webrtc --lib
-            for i in 1 2 3 4 5 6 7 8 9 10; do
-              run "$v webrtc-dtls round $i" -p webrtc-dtls --lib
-              run "$v webrtc-sctp round $i" -p webrtc-sctp --lib
+            ( cd ../wt-$v && cargo test --locked -p webrtc-dtls -p webrtc-sctp -p webrtc --lib --no-run ) > /dev/null 2>&1
+            echo "built $v: $?"
+            run ../wt-$v "$v webrtc-dtls" -p webrtc-dtls --lib
+            run ../wt-$v "$v webrtc-sctp" -p webrtc-sctp --lib
+            run ../wt-$v "$v webrtc" -p webrtc --lib
+          done
+          for i in $(seq 1 15); do
+            for v in port base; do
+              run ../wt-$v "$v webrtc-dtls round $i" -p webrtc-dtls --lib
+              run ../wt-$v "$v webrtc-sctp round $i" -p webrtc-sctp --lib
             done
           done
           echo "== the port's tests against the base's library code"
-          git checkout -q -f "$PORT"
-          git checkout -q "$BASE" -- dtls/src/conn/mod.rs sctp/src/association/mod.rs
-          sed -i.bak '/app_data_writes: RwLock::new(()),/d' dtls/src/conn/conn_test.rs
+          git worktree add -q ../wt-mix "$PORT"
+          ( cd ../wt-mix && git checkout -q "$BASE" -- dtls/src/conn/mod.rs sctp/src/association/mod.rs && sed -i.bak '/app_data_writes: RwLock::new(()),/d' dtls/src/conn/conn_test.rs )
+          ( cd ../wt-mix && cargo test --locked -p webrtc-dtls -p webrtc-sctp --lib --no-run ) > /dev/null 2>&1
+          echo "built mix: $?"
           for i in 1 2 3 4 5; do
             for t in test_application_data_write_timeout_cancels_record test_concurrent_application_data_writers test_close_waits_for_application_data_in_flight; do
-              run "base-code $t round $i" -p webrtc-dtls --lib "$t"
+              run ../wt-mix "base-code $t round $i" -p webrtc-dtls --lib "$t"
             done
-            run "base-code test_assoc_write_loop_sends_data_chunks_in_tsn_order round $i" -p webrtc-sctp --lib test_assoc_write_loop_sends_data_chunks_in_tsn_order
+            run ../wt-mix "base-code test_assoc_write_loop_sends_data_chunks_in_tsn_order round $i" -p webrtc-sctp --lib test_assoc_write_loop_sends_data_chunks_in_tsn_order
           done
