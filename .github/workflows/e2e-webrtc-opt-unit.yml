@@ -33,7 +33,7 @@ jobs:
 
       - name: Unit tests
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           git clone -q https://github.com/rustdesk-org/webrtc fork
           cd fork
           git fetch -q origin "$PORT"
@@ -42,7 +42,7 @@ jobs:
             cargo test --locked "$@" > ../out.txt 2>&1
             local rc=$?
             echo "RESULT $label exit=$rc $(grep -E '^test result' ../out.txt | head -n 1)"
-            grep -E '^test .* FAILED|panicked at' ../out.txt | head -n 20
+            grep -E '^test .* FAILED|panicked at' ../out.txt | head -n 20 || true
             return 0
           }
           for v in base port; do
