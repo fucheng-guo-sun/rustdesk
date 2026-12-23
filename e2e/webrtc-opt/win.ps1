@@ -206,6 +206,8 @@ function Set-Transport([string]$mode) {
   if ($mode -eq 'webrtc') { $t += "enable-webrtc = 'Y'`nenable-udp-punch = 'N'`nenable-ipv6-punch = 'N'`nenable-tcp-punch = 'N'`n" }
   Write-Utf8 "$hostCfg\RustDesk_local.toml" $t
   Write-Utf8 "$ctlRoot\config\RustDesk_local.toml" $t
+  # a session started with --relay stores force-always-relay for the peer; start every transport without it
+  Remove-Item "$ctlRoot\config\peers\*.toml" -Force -ErrorAction SilentlyContinue
 }
 function Start-Ctl([string]$exe, [string]$mode, [string]$extra = '') {
   [Lw]::Start($ctlUser, $script:ctlPw, ("`"$exe`" --$mode $($script:tId) --password $($script:tPw) $extra").Trim(), (Split-Path $exe), $false) | Out-Null
@@ -273,7 +275,7 @@ function Seed-Job([bool]$down, [string]$remote, [string]$local) {
 function Xfer([string]$name, [string]$exe, [string]$dir, [int]$mb, [string]$extra = '', [string]$cut = '', [int]$cutAfter = 4, [string]$typ = '') {
   $src = "$data\src\f$mb.bin"
   $dst = if ($dir -eq 'down') { "$data\ctl\x.bin" } else { "$data\host\x.bin" }
-  Remove-Item $dst, "$dst.download" -Force -ErrorAction SilentlyContinue
+  Remove-Item $dst, "$dst.download", "$dst.digest" -Force -ErrorAction SilentlyContinue
   Stop-Ctl
   if ($dir -eq 'down') { Seed-Job $true $src $dst } else { Seed-Job $false $dst $src }
   $s0 = Snap; $cpu0 = Cpu-Secs
@@ -316,7 +318,7 @@ function Xfer([string]$name, [string]$exe, [string]$dir, [int]$mb, [string]$extr
       $ok = $ok -and $alive
       $text += "host still running: $alive; host CPU in the next 5 s: $([Math]::Round($c2 - $c1, 1)) s; "
     }
-    Remove-Item $dst, "$dst.download" -Force -ErrorAction SilentlyContinue
+    Remove-Item $dst, "$dst.download", "$dst.digest" -Force -ErrorAction SilentlyContinue
     Res (Verdict $ok) $name $text
     return
   }
@@ -486,7 +488,7 @@ try {
     Stop-Ctl; Start-Sleep 8
 
     $dst = "$data\ctl\x-down.bin"
-    Remove-Item $dst, "$dst.download" -Force -ErrorAction SilentlyContinue
+    Remove-Item $dst, "$dst.download", "$dst.digest" -Force -ErrorAction SilentlyContinue
     Seed-Job $true '/work/data/x24.bin' $dst
     $s0 = Snap
     Start-Ctl $prExe 'file-transfer'

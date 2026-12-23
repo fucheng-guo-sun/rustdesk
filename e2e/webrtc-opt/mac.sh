@@ -97,6 +97,8 @@ transport() {
   tcp) printf "[options]\n" > "$C/RustDesk_local.toml" ;;
   webrtc) printf "[options]\nenable-webrtc = 'Y'\nenable-udp-punch = 'N'\nenable-ipv6-punch = 'N'\nenable-tcp-punch = 'N'\n" > "$C/RustDesk_local.toml" ;;
   esac
+  # a session started with --relay stores force-always-relay for the peer; start every transport without it
+  rm -f "$C/peers/"*.toml
 }
 startctl() { # startctl <bin> <connect|file-transfer> [extra args]
   local bin=$1 mode=$2; shift 2
@@ -167,7 +169,7 @@ xfer() {
   local cut=${CUT:-} want=${WANT:-} src=$DATA/src/f$mb.bin dst s0 cpu0 t0= t1= peak=0 m used secs rate same ok text part c1 c2 alive
   CUT=; WANT=
   if [ "$dir" = down ]; then dst="$DATA/ctl/x.bin"; else dst="$DATA/host/x.bin"; fi
-  rm -f "$dst" "$dst.download"
+  rm -f "$dst" "$dst.download" "$dst.digest"
   killctl
   if [ "$dir" = down ]; then seed_job down "$src" "$dst"; else seed_job up "$dst" "$src"; fi
   s0=$(snap); cpu0=$(cpusecs)
@@ -211,7 +213,7 @@ xfer() {
       [ $alive = yes ] || ok=no
       text="${text}host still running: $alive; CPU of all RustDesk processes in the next 5 s: $(python3 -c "print(round($c2 - $c1, 1))") s; "
     fi
-    rm -f "$dst" "$dst.download"
+    rm -f "$dst" "$dst.download" "$dst.digest"
     case $ok in yes) res PASS "$name" "$text" ;; skip) res INFO "$name" "$text" ;; *) res FAIL "$name" "$text" ;; esac
     return
   fi
@@ -351,7 +353,7 @@ if [ -n "${XID:-}" ]; then
   sleep 2; shot 10-linux-host-after-keys
   killctl; sleep 8
 
-  dst="$DATA/ctl/x-down.bin"; rm -f "$dst" "$dst.download"
+  dst="$DATA/ctl/x-down.bin"; rm -f "$dst" "$dst.download" "$dst.digest"
   seed_job down /work/data/x24.bin "$dst"
   s0=$(snap); t0=; t1=
   startctl "$PRBIN" file-transfer
