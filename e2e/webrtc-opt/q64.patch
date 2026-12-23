@@ -1,0 +1,13 @@
+diff --git a/dtls/src/conn/mod.rs b/dtls/src/conn/mod.rs
+index b15a9fc9..3bdc75c3 100644
+--- a/dtls/src/conn/mod.rs
++++ b/dtls/src/conn/mod.rs
+@@ -284,7 +284,7 @@ impl DTLSConn {
+             )
+         };
+ 
+-        let (decrypted_tx, decrypted_rx) = mpsc::channel(1);
++        let (decrypted_tx, decrypted_rx) = mpsc::channel(64);
+         let (handshake_tx, handshake_rx) = mpsc::channel(1);
+         let (handshake_done_tx, handshake_done_rx) = mpsc::channel(1);
+         let (packet_tx, mut packet_rx) = mpsc::channel(1);
