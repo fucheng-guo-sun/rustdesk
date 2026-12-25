@@ -97,10 +97,6 @@ jobs:
   macos:
     runs-on: macos-latest
     timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        copy: [1, 2]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with: { persist-credentials: false, sparse-checkout: e2e/i17828 }
@@ -117,4 +113,46 @@ jobs:
         run: bash e2e/i17828/pack.sh
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
-        with: { name: "results-macos-${{ matrix.copy }}", path: res, retention-days: 1 }
+        with: { name: results-macos, path: res, retention-days: 1 }
+
+  macos-pr:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with: { persist-credentials: false }
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with: { channel: stable, flutter-version: "3.44.9" }
+      - name: Prepare the sources, as the release build does
+        run: |
+          flutter config --no-enable-swift-package-manager
+          (cd "$(dirname "$(which flutter)")" && sed -i -e 's/_setFramesEnabledState(false);/\/\/_setFramesEnabledState(false);/g' ../packages/flutter/lib/src/scheduler/binding.dart)
+          brew install gnu-sed; export PATH="$(brew --prefix gnu-sed)/libexec/gnubin:$PATH"
+          bash .github/patches/apply_flutter_3.44_source_patches.sh
+          cd flutter && flutter pub get --enforce-lockfile | tail -1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with: { name: bridge-artifact-flutter-3.44, path: ./, run-id: "${{ env.BRIDGE_RUN }}", github-token: "${{ github.token }}" }
+      - name: Nightly build (native parts)
+        run: |
+          curl -fsSL -o nightly.dmg https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-aarch64.dmg
+          echo "a62f5b8cf3a47ae1cfe9cda767ec381f48e59358dbc645e7e3e09fc47f3139c2  nightly.dmg" | shasum -a 256 -c -
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" nightly.dmg >/dev/null
+          mkdir -p native; ditto "$RUNNER_TEMP/dmg/RustDesk.app" native/RustDesk.app
+          hdiutil detach "$RUNNER_TEMP/dmg" >/dev/null
+      - name: Build the Flutter part of this branch
+        run: |
+          mkdir -p target/release apps
+          cp native/RustDesk.app/Contents/Frameworks/liblibrustdesk.dylib target/release/; cp target/release/liblibrustdesk.dylib target/release/librustdesk.dylib
+          sed -i '' -e "s/platform :osx, '.*'/platform :osx, '12.3'/" flutter/macos/Podfile
+          sed -i '' -e "s/MACOSX_DEPLOYMENT_TARGET = [0-9]*.[0-9]*;/MACOSX_DEPLOYMENT_TARGET = 12.3;/" flutter/macos/Runner.xcodeproj/project.pbxproj
+          (cd flutter && MACOSX_DEPLOYMENT_TARGET=12.3 FLUTTER_XCODE_ARCHS=arm64 FLUTTER_XCODE_ONLY_ACTIVE_ARCH=YES flutter build macos --release | tail -2)
+          ditto native/RustDesk.app apps/RustDesk.app; F=Contents/Frameworks/App.framework
+          rm -rf apps/RustDesk.app/$F; ditto flutter/build/macos/Build/Products/Release/RustDesk.app/$F apps/RustDesk.app/$F
+          codesign --force --deep -s - apps/RustDesk.app; shasum -a 256 apps/RustDesk.app/$F/Versions/A/App native/RustDesk.app/$F/Versions/A/App
+      - run: bash e2e/i17828/macos.sh "$PWD/apps/RustDesk.app" "$PWD/out"
+      - name: Encrypt the screenshots and logs
+        if: always()
+        run: bash e2e/i17828/pack.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with: { name: results-macos-pr, path: res, retention-days: 1 }
