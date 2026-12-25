@@ -1,0 +1,119 @@
+# Throwaway: issue 17828 (main window restored with its title bar off every display) on Windows and
+# macOS. Windows builds only the Flutter part, with and without the fix; the native library comes
+# from the nightly build. Nothing is signed or published.
+name: e2e issue 17828
+
+on:
+  push:
+    branches: [e2e/i17828]
+    paths: ["e2e/i17828/GO"]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  BRIDGE_RUN: "51740130928"
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with: { name: bridge-artifact, path: ./, run-id: "${{ env.BRIDGE_RUN }}", github-token: "${{ github.token }}" }
+      - name: Native parts from the nightly build
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-x86_64.msi -OutFile nightly.msi
+          if ((Get-FileHash nightly.msi -Algorithm SHA256).Hash -ne 'ad919c0357e2f6e120a67e6bb12d720ff82895a4eadf6d8ad28cc2821a2535c3') { throw 'nightly.msi: SHA-256 mismatch' }
+          $p = Start-Process msiexec -ArgumentList '/a', "`"$PWD\nightly.msi`"", '/qn', "TARGETDIR=`"$PWD\msi`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "msiexec exit $($p.ExitCode)" }
+          $dll = Get-ChildItem msi -Recurse -Filter librustdesk.dll | Select-Object -First 1
+          Copy-Item $dll.Directory.FullName native -Recurse
+          (Get-ChildItem native | ForEach-Object { $_.Name }) -join ' '
+      - name: Amyuni virtual display
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://github.com/rustdesk-org/rdev/releases/download/usbmmidd_v2/usbmmidd_v2.zip -OutFile usbmmidd_v2.zip
+          if ((Get-FileHash usbmmidd_v2.zip -Algorithm SHA256).Hash -ne '629b51e9944762bae73948171c65d09a79595cf4c771a82ebc003fbba5b24f51') { throw 'usbmmidd_v2.zip: SHA-256 mismatch' }
+          Expand-Archive usbmmidd_v2.zip -DestinationPath drv
+          Set-Location drv\usbmmidd_v2
+          .\deviceinstaller64.exe install usbmmidd.inf usbmmidd; "install: $LASTEXITCODE"
+          .\deviceinstaller64.exe enableidd 1; "enableidd: $LASTEXITCODE"
+      - name: unzip for flutter-action
+        run: |
+          command -v unzip >/dev/null && exit 0
+          mkdir -p "$RUNNER_TEMP/s"
+          printf '#!/usr/bin/env bash\ndest=.; zip=\nwhile [ $# -gt 0 ]; do case "$1" in -d) dest=$2; shift 2;; -*) shift;; *) zip=$1; shift;; esac; done\nexec 7z x -y "-o$dest" "$zip" >/dev/null\n' > "$RUNNER_TEMP/s/unzip"
+          chmod +x "$RUNNER_TEMP/s/unzip"; echo "$RUNNER_TEMP/s" >> "$GITHUB_PATH"
+      - uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225 # v2.12.0
+        with: { channel: stable, flutter-version: "3.24.5", architecture: x64 }
+      - name: Custom engine and patch, as the release build does
+        shell: pwsh
+        run: |
+          flutter precache --windows
+          Invoke-WebRequest -Uri https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip -OutFile windows-x64-release.zip
+          if ((Get-FileHash windows-x64-release.zip -Algorithm SHA256).Hash -ne 'ec8cabf36ee4ff24c8d98de25b00e70781eb03876265aee84d0fe554a110036e') { throw 'SHA-256 mismatch' }
+          Expand-Archive -Path windows-x64-release.zip -DestinationPath windows-x64-release
+          mv -Force windows-x64-release/* C:/hostedtoolcache/windows/flutter/stable-3.24.5-x64/bin/cache/artifacts/engine/windows-x64-release/
+      - run: |
+          cp .github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff $(dirname $(dirname $(which flutter)))
+          cd $(dirname $(dirname $(which flutter))) && git apply flutter_3.24.4_dropdown_menu_enableFilter.diff
+      - name: Regression test with and without the fix
+        run: |
+          L=flutter/lib; W=desktop/widgets/tabbar_widget.dart
+          cp $L/common.dart after-common.dart; cp $L/$W after-tabbar.dart
+          git hash-object e2e/i17828/before/common.dart e2e/i17828/before/tabbar_widget.dart
+          cd flutter && flutter pub get --enforce-lockfile | tail -1
+          flutter test --no-pub --timeout 60s test/main_window_frame_test.dart > ../t-after.log 2>&1; echo "with the fix: exit $?"
+          cp ../e2e/i17828/before/common.dart lib/; cp ../e2e/i17828/before/tabbar_widget.dart lib/desktop/widgets/
+          flutter test --no-pub --timeout 60s test/main_window_frame_test.dart > ../t-before.log 2>&1 || echo "without the fix: exit $?"
+          tr '\r' '\n' < ../t-after.log | grep -aE "All tests passed|Some tests failed" | tail -1
+          tr '\r' '\n' < ../t-before.log | grep -aE "Expected:|Actual:|Some tests failed" | tail -3
+      - name: Build both variants
+        run: |
+          L=flutter/lib; W=desktop/widgets/tabbar_widget.dart
+          mkdir -p target/release apps; cp native/librustdesk.dll target/release/
+          for v in before after; do
+            if [ $v = after ]; then cp after-common.dart $L/common.dart; cp after-tabbar.dart $L/$W; fi
+            (cd flutter && flutter build windows --release | tail -1)
+            cp -r native apps/$v; cp -r flutter/build/windows/x64/runner/Release/. apps/$v/; sha256sum apps/$v/data/app.so
+          done
+      - run: |
+          python -m pip install --quiet pillow==11.3.0
+          python e2e/i17828/win.py out before=apps/before after=apps/after
+      - name: Encrypt the screenshots and logs
+        if: always()
+        run: bash e2e/i17828/pack.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with: { name: results-windows, path: res, retention-days: 1 }
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        copy: [1, 2]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with: { persist-credentials: false, sparse-checkout: e2e/i17828 }
+      - name: Nightly build
+        run: |
+          curl -fsSL -o nightly.dmg https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-aarch64.dmg
+          echo "a62f5b8cf3a47ae1cfe9cda767ec381f48e59358dbc645e7e3e09fc47f3139c2  nightly.dmg" | shasum -a 256 -c -
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" nightly.dmg >/dev/null
+          ditto "$RUNNER_TEMP/dmg/RustDesk.app" "$RUNNER_TEMP/RustDesk.app"
+          hdiutil detach "$RUNNER_TEMP/dmg" >/dev/null
+      - run: bash e2e/i17828/macos.sh "$RUNNER_TEMP/RustDesk.app" "$PWD/out"
+      - name: Encrypt the screenshots and logs
+        if: always()
+        run: bash e2e/i17828/pack.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with: { name: "results-macos-${{ matrix.copy }}", path: res, retention-days: 1 }
