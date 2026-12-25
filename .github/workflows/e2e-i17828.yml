@@ -1,11 +1,10 @@
-# Throwaway: issue 17828 (main window restored with its title bar off every display) on Windows and
-# macOS. Windows builds only the Flutter part, with and without the fix; the native library comes
+# Throwaway: issue 17828 with display scaling, on Windows. Windows builds only the Flutter part, with and without the fix; the native library comes
 # from the nightly build. Nothing is signed or published.
 name: e2e issue 17828
 
 on:
   push:
-    branches: [e2e/i17828]
+    branches: [e2e/i17828-scale]
     paths: ["e2e/i17828/GO"]
 
 permissions:
@@ -13,7 +12,7 @@ permissions:
   actions: read
 
 env:
-  BRIDGE_RUN: "51740130928"
+  BRIDGE_RUN: "51775191016"
 
 jobs:
   windows:
@@ -63,30 +62,24 @@ jobs:
       - run: |
           cp .github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff $(dirname $(dirname $(which flutter)))
           cd $(dirname $(dirname $(which flutter))) && git apply flutter_3.24.4_dropdown_menu_enableFilter.diff
-      - name: Regression test with and without the fix
+      - name: Packages
         run: |
-          L=flutter/lib; W=desktop/widgets/tabbar_widget.dart
-          cp $L/common.dart after-common.dart; cp $L/$W after-tabbar.dart
-          git hash-object e2e/i17828/before/common.dart e2e/i17828/before/tabbar_widget.dart
+          cp flutter/lib/common.dart after-common.dart; cp flutter/lib/desktop/widgets/tabbar_widget.dart after-tabbar.dart
           cd flutter && flutter pub get --enforce-lockfile | tail -1
-          flutter test --no-pub --timeout 60s test/main_window_frame_test.dart > ../t-after.log 2>&1; echo "with the fix: exit $?"
-          cp ../e2e/i17828/before/common.dart lib/; cp ../e2e/i17828/before/tabbar_widget.dart lib/desktop/widgets/
-          flutter test --no-pub --timeout 60s test/main_window_frame_test.dart > ../t-before.log 2>&1 || echo "without the fix: exit $?"
-          tail -c 600 ../t-after.log | tr '\r' '\n' | tail -3 || true
-          grep -aE "Expected:|Actual:" ../t-before.log | head -4 || true
-          tail -c 300 ../t-before.log | tr '\r' '\n' | tail -2 || true
-      - name: Build both variants
+      - name: Build the three variants
         run: |
           L=flutter/lib; W=desktop/widgets/tabbar_widget.dart
           mkdir -p target/release apps; cp native/librustdesk.dll target/release/
-          for v in before after; do
+          for v in before after each; do
+            if [ $v = before ]; then cp e2e/i17828/before/common.dart $L/common.dart; cp e2e/i17828/before/tabbar_widget.dart $L/$W; fi
             if [ $v = after ]; then cp after-common.dart $L/common.dart; cp after-tabbar.dart $L/$W; fi
+            if [ $v = each ]; then python e2e/i17828/each.py $L/common.dart; fi
             (cd flutter && flutter build windows --release | tail -1)
             cp -r native apps/$v; cp -r flutter/build/windows/x64/runner/Release/. apps/$v/; sha256sum apps/$v/data/app.so
           done
       - run: |
           python -m pip install --quiet pillow==11.3.0
-          python e2e/i17828/win.py out before=apps/before after=apps/after
+          python e2e/i17828/scale.py out before=apps/before after=apps/after each=apps/each
       - name: Encrypt the screenshots and logs
         if: always()
         run: bash e2e/i17828/pack.sh
@@ -94,65 +87,3 @@ jobs:
         if: always()
         with: { name: results-windows, path: res, retention-days: 1 }
 
-  macos:
-    runs-on: macos-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-        with: { persist-credentials: false, sparse-checkout: e2e/i17828 }
-      - name: Nightly build
-        run: |
-          curl -fsSL -o nightly.dmg https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-aarch64.dmg
-          echo "a62f5b8cf3a47ae1cfe9cda767ec381f48e59358dbc645e7e3e09fc47f3139c2  nightly.dmg" | shasum -a 256 -c -
-          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" nightly.dmg >/dev/null
-          ditto "$RUNNER_TEMP/dmg/RustDesk.app" "$RUNNER_TEMP/RustDesk.app"
-          hdiutil detach "$RUNNER_TEMP/dmg" >/dev/null
-      - run: bash e2e/i17828/macos.sh "$RUNNER_TEMP/RustDesk.app" "$PWD/out"
-      - name: Encrypt the screenshots and logs
-        if: always()
-        run: bash e2e/i17828/pack.sh
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: always()
-        with: { name: results-macos, path: res, retention-days: 1 }
-
-  macos-pr:
-    runs-on: macos-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-        with: { persist-credentials: false }
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
-        with: { channel: stable, flutter-version: "3.44.9" }
-      - name: Prepare the sources, as the release build does
-        run: |
-          flutter config --no-enable-swift-package-manager
-          (cd "$(dirname "$(which flutter)")" && sed -i -e 's/_setFramesEnabledState(false);/\/\/_setFramesEnabledState(false);/g' ../packages/flutter/lib/src/scheduler/binding.dart)
-          brew install gnu-sed; export PATH="$(brew --prefix gnu-sed)/libexec/gnubin:$PATH"
-          bash .github/patches/apply_flutter_3.44_source_patches.sh
-          cd flutter && flutter pub get --enforce-lockfile | tail -1
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with: { name: bridge-artifact-flutter-3.44, path: ./, run-id: "${{ env.BRIDGE_RUN }}", github-token: "${{ github.token }}" }
-      - name: Nightly build (native parts)
-        run: |
-          curl -fsSL -o nightly.dmg https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-aarch64.dmg
-          echo "a62f5b8cf3a47ae1cfe9cda767ec381f48e59358dbc645e7e3e09fc47f3139c2  nightly.dmg" | shasum -a 256 -c -
-          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" nightly.dmg >/dev/null
-          mkdir -p native; ditto "$RUNNER_TEMP/dmg/RustDesk.app" native/RustDesk.app
-          hdiutil detach "$RUNNER_TEMP/dmg" >/dev/null
-      - name: Build the Flutter part of this branch
-        run: |
-          mkdir -p target/release apps
-          cp native/RustDesk.app/Contents/Frameworks/liblibrustdesk.dylib target/release/; cp target/release/liblibrustdesk.dylib target/release/librustdesk.dylib
-          sed -i '' -e "s/platform :osx, '.*'/platform :osx, '12.3'/" flutter/macos/Podfile
-          sed -i '' -e "s/MACOSX_DEPLOYMENT_TARGET = [0-9]*.[0-9]*;/MACOSX_DEPLOYMENT_TARGET = 12.3;/" flutter/macos/Runner.xcodeproj/project.pbxproj
-          (cd flutter && MACOSX_DEPLOYMENT_TARGET=12.3 FLUTTER_XCODE_ARCHS=arm64 FLUTTER_XCODE_ONLY_ACTIVE_ARCH=YES flutter build macos --release | tail -2)
-          ditto native/RustDesk.app apps/RustDesk.app; F=Contents/Frameworks/App.framework
-          rm -rf apps/RustDesk.app/$F; ditto flutter/build/macos/Build/Products/Release/RustDesk.app/$F apps/RustDesk.app/$F
-          codesign --force --deep -s - apps/RustDesk.app; shasum -a 256 apps/RustDesk.app/$F/Versions/A/App native/RustDesk.app/$F/Versions/A/App
-      - run: bash e2e/i17828/macos.sh "$PWD/apps/RustDesk.app" "$PWD/out"
-      - name: Encrypt the screenshots and logs
-        if: always()
-        run: bash e2e/i17828/pack.sh
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: always()
-        with: { name: results-macos-pr, path: res, retention-days: 1 }
