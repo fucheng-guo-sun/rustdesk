@@ -72,8 +72,9 @@ jobs:
           flutter test --no-pub --timeout 60s test/main_window_frame_test.dart > ../t-after.log 2>&1; echo "with the fix: exit $?"
           cp ../e2e/i17828/before/common.dart lib/; cp ../e2e/i17828/before/tabbar_widget.dart lib/desktop/widgets/
           flutter test --no-pub --timeout 60s test/main_window_frame_test.dart > ../t-before.log 2>&1 || echo "without the fix: exit $?"
-          tr '\r' '\n' < ../t-after.log | grep -aE "All tests passed|Some tests failed" | tail -1
-          tr '\r' '\n' < ../t-before.log | grep -aE "Expected:|Actual:|Some tests failed" | tail -3
+          tail -c 600 ../t-after.log | tr '\r' '\n' | tail -3 || true
+          grep -aE "Expected:|Actual:" ../t-before.log | head -4 || true
+          tail -c 300 ../t-before.log | tr '\r' '\n' | tail -2 || true
       - name: Build both variants
         run: |
           L=flutter/lib; W=desktop/widgets/tabbar_widget.dart
