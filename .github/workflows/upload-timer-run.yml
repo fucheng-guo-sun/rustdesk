@@ -1,0 +1,71 @@
+# Throwaway: uploads of master and of PR #17879 to the released 1.5.5. The first line of
+# e2e/run-test.txt is the id of the build run.
+name: Upload timer run
+on:
+  push:
+    branches: [e2e/upload-timer-check]
+    paths: [e2e/run-test.txt]
+permissions:
+  contents: read
+  actions: read
+defaults: {run: {shell: bash}}
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-11-arm, test: rates}
+          - {os: windows-2022, test: disk, rate: 90, mib: 8192}
+          - {os: windows-2022, test: disk, rate: 30, mib: 5120}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      E2E_DISK_MIB: ${{ matrix.mib }}
+      E2E_RATE: ${{ matrix.rate }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with: {persist-credentials: false}
+      - name: Get the builds
+        run: |
+          run=$(sed -n 1p e2e/run-test.txt | tr -d '\r\n ')
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -n uploader -D clients
+          sha256sum clients/*
+          gh release download 1.5.5 -R rustdesk/rustdesk -p rustdesk-1.5.5-x86_64.exe -D pkg
+          sha256sum pkg/*
+          unpacked=$(cygpath -u "$LOCALAPPDATA")/rustdesk
+          ./pkg/rustdesk-1.5.5-x86_64.exe --version || true
+          for _ in $(seq 60); do sleep 1; [ -f "$unpacked/rustdesk.exe" ] && ! tasklist | grep -qi rustdesk && break; done
+          cp -R "$unpacked" app && ls app | head
+          for exe in app/rustdesk.exe clients/upload-master.exe clients/upload-pr.exe; do
+            netsh advfirewall firewall add rule "name=e2e $exe" dir=in action=allow "program=$(cygpath -w "$PWD/$exe")" >/dev/null
+          done
+          echo "E2E_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+      - if: matrix.test == 'rates'
+        run: cd e2e/bench && cargo build --release --locked
+      - name: A share with a bandwidth limit
+        if: matrix.test == 'disk'
+        shell: powershell
+        run: |
+          $rate = [int64]$env:E2E_RATE * 1000000
+          Get-PSDrive C, D | Format-Table Name, Used, Free
+          Install-WindowsFeature FS-SMBBW | Out-Host
+          New-Item -ItemType Directory C:\slow | Out-Null
+          New-SmbShare -Name slow -Path C:\slow -FullAccess Everyone | Out-Host
+          Set-SmbBandwidthLimit -Category Default -BytesPerSecond $rate
+          Get-SmbBandwidthLimit | Out-Host
+          $b = New-Object byte[] (1MB)
+          foreach ($p in 'C:\slow\t1', '\\localhost\slow\t2') {
+            $w = [Diagnostics.Stopwatch]::StartNew()
+            $f = [IO.File]::Create($p)
+            for ($i = 0; $i -lt 1024; $i++) { $f.Write($b, 0, $b.Length) }
+            $f.Flush($true); $f.Close()
+            "{0}: {1:n0} MB/s" -f $p, (1024 * 1.048576 / $w.Elapsed.TotalSeconds)
+            Remove-Item $p
+          }
+          'E2E_SHARE=\\localhost\slow' | Out-File -Append -Encoding ascii $env:GITHUB_ENV
+      - run: python e2e/run.py ${{ matrix.test }}
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with: {name: "results-${{ matrix.test }}${{ matrix.rate }}", path: results, retention-days: 3}
