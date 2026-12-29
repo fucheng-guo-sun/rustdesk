@@ -1,0 +1,38 @@
+# Throwaway: the upload timer of master and of PR #17879 on links of different speed.
+name: Upload timer bench
+on:
+  push:
+    branches: [e2e/upload-timer-check]
+    paths: [e2e/run-bench.txt]
+permissions:
+  contents: read
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with: {persist-credentials: false}
+      - run: cd e2e/bench && rustc --version && cargo build --release --locked
+      - name: Run
+        run: |
+          cd e2e/bench
+          for n in 1 2 3; do
+            for res in default 1ms; do
+              for rate in 2 5 8 12 20 40 80 1000; do
+                for block in 128 32; do
+                  for t in master pr alt; do
+                    ./target/release/timerbench send $t ${rate}000000 $block 3 $res
+                  done
+                done
+              done
+            done
+          done | tee ../../bench.txt
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with: {name: "bench-${{ matrix.os }}", path: bench.txt, retention-days: 3}

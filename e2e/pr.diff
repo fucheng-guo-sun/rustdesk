@@ -1,0 +1,91 @@
+diff --git a/src/client/io_loop.rs b/src/client/io_loop.rs
+index caa02e5e87b..07ea566a6d7 100644
+--- a/src/client/io_loop.rs
++++ b/src/client/io_loop.rs
+@@ -989,7 +989,7 @@ impl<T: InvokeUiSession> Remote<T> {
+                             }
+                             let total_size = job.total_size();
+                             self.read_jobs.push(job);
+-                            self.timer = crate::rustdesk_interval(time::interval(MILLI1));
++                            self.timer = crate::catch_up_interval(MILLI1);
+                             allow_err!(
+                                 peer.send(&fs::new_receive(id, to, file_num, files, total_size))
+                                     .await
+@@ -1077,7 +1077,7 @@ impl<T: InvokeUiSession> Remote<T> {
+                             );
+                             job.is_last_job = true;
+                             self.read_jobs.push(job);
+-                            self.timer = crate::rustdesk_interval(time::interval(MILLI1));
++                            self.timer = crate::catch_up_interval(MILLI1);
+                         }
+                     }
+                 }
+diff --git a/src/common.rs b/src/common.rs
+index d974f58c9d5..43c70991d9a 100644
+--- a/src/common.rs
++++ b/src/common.rs
+@@ -2515,6 +2515,9 @@ impl ThrottledInterval {
+                 let now = Instant::now();
+                 if self.next_tick <= now {
+                     self.next_tick = now + self.min_interval;
++                    if self.min_interval.is_zero() && now - instant > MAX_CATCH_UP {
++                        self.interval.reset();
++                    }
+                     Poll::Ready(instant)
+                 } else {
+                     // This call is required since tokio 1.27
+@@ -2534,6 +2537,21 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
+     ThrottledInterval::new(i)
+ }
+ 
++/// Enough for the 15.6 ms timer of Windows. After a longer delay, such as a stalled connection, the
++/// missed ticks are dropped: a burst of them would fill the peer's unbounded queue.
++const MAX_CATCH_UP: Duration = Duration::from_millis(50);
++
++/// Like `rustdesk_interval`, but makes up for ticks that are late because of a coarse system timer.
++/// For work that is paced by the number of ticks: Windows 11 gives a minimized application a 15.6 ms
++/// timer, on which `rustdesk_interval` ticks 64 times a second however short the period is.
++#[inline]
++pub fn catch_up_interval(period: Duration) -> ThrottledInterval {
++    ThrottledInterval {
++        min_interval: Duration::ZERO,
++        ..ThrottledInterval::new(hbb_common::tokio::time::interval(period))
++    }
++}
++
+ pub fn load_custom_client() {
+     #[cfg(debug_assertions)]
+     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
+@@ -3292,6 +3310,32 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test(start_paused = true)]
++    async fn catch_up_interval_makes_up_for_a_coarse_timer() {
++        let mut timer = catch_up_interval(Duration::from_millis(1));
++        timer.tick().await;
++        sleep(Duration::from_millis(16)).await;
++        let woken = Instant::now();
++        for _ in 0..16 {
++            timer.tick().await;
++        }
++        assert_eq!(woken.elapsed(), Duration::ZERO);
++        timer.tick().await;
++        assert_eq!(woken.elapsed(), Duration::from_millis(1));
++    }
++
++    #[tokio::test(start_paused = true)]
++    async fn catch_up_interval_does_not_burst_after_a_stall() {
++        let mut timer = catch_up_interval(Duration::from_millis(1));
++        timer.tick().await;
++        sleep(Duration::from_secs(60)).await;
++        let woken = Instant::now();
++        timer.tick().await;
++        assert_eq!(woken.elapsed(), Duration::ZERO);
++        timer.tick().await;
++        assert_eq!(woken.elapsed(), Duration::from_millis(1));
++    }
++
+     #[test]
+     fn test_is_public_matches_rustdesk_root_domain() {
+         assert!(is_public("rustdesk.com/"));

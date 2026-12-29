@@ -1,0 +1,13 @@
+[package]
+name = "timerbench"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "=1.44.2", features = ["rt", "net", "time", "io-util", "macros"] }
+socket2 = "0.5"
+
+[workspace]
+
+[profile.release]
+debug = false
