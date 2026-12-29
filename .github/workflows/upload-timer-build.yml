@@ -51,10 +51,10 @@ jobs:
       - name: Build master, then the PR
         run: |
           mkdir -p out
-          cargo build --locked --release --example e2e_upload --features hwcodec,flutter,unix-file-copy-paste
+          cargo build --locked --release --example e2e_upload --features hwcodec,vram,flutter
           cp target/release/examples/e2e_upload.exe out/upload-master.exe
           git apply branch/e2e/pr.diff && git diff --stat -- src
-          cargo build --locked --release --example e2e_upload --features hwcodec,flutter,unix-file-copy-paste
+          cargo build --locked --release --example e2e_upload --features hwcodec,vram,flutter
           cp target/release/examples/e2e_upload.exe out/upload-pr.exe
           sha256sum out/*
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
