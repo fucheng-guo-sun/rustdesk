@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""run.py rates|disk: uploads with client::io_loop of master and of the PR to the released 1.5.5.
+"""run.py rates|disk|finish: uploads with client::io_loop of master and of the PR to the released 1.5.5.
 Only for a throwaway Windows runner: it replaces RustDesk's settings."""
 
 import ctypes
@@ -78,6 +78,76 @@ def size_of(path):
             return f.seek(0, os.SEEK_END)
     except OSError:
         return 0
+
+
+def stat_size(path):
+    # Asks for the attributes only, which does not stand in the way of a rename.
+    try:
+        return os.stat(path).st_size
+    except OSError:
+        return 0
+
+
+def finish_one(build, file, target, hold):
+    """One upload. With hold, the partial file is opened again and again as size_of() does."""
+    host, cm = start_host()
+    part, full = Path(f"{target}.download"), os.path.getsize(file)
+    for p in (Path(target), part, Path(f"{target}.digest")):
+        p.unlink(missing_ok=True)
+    result = WORK / "seconds.txt"
+    result.unlink(missing_ok=True)
+    client = subprocess.Popen([ROOT / f"clients/upload-{build}.exe", "127.0.0.1:21118", file, target, "1ms", result], **QUIET)
+    begin, complete, state, peak = time.monotonic(), None, "no result", 0
+    while client.poll() is None:
+        peak = max(peak, private_mb(host))
+        if stat_size(part) == full:
+            complete = complete or time.monotonic()
+            if time.monotonic() - complete > 15:
+                state = "all bytes written, not renamed"
+                break
+        if hold:
+            end = time.monotonic() + 0.1
+            while time.monotonic() < end:
+                try:
+                    with open(part, "rb"):
+                        time.sleep(0.002)
+                except OSError:
+                    time.sleep(0.002)
+        else:
+            time.sleep(0.1)
+        if time.monotonic() - begin > 200:
+            break
+    if client.poll() is None:
+        client.kill()
+    if result.exists():
+        state = "ok" if stat_size(target) == full else "wrong size"
+    r = dict(build=build, hold=hold, state=state, seconds=float(result.read_text()) if result.exists() else None,
+             part=stat_size(part), final=stat_size(target), full=full, peak_mb=round(peak))
+    if state.startswith("all bytes"):
+        try:
+            os.rename(part, target)
+            r["rename_now"] = "works"
+        except OSError as e:
+            r["rename_now"] = str(e)[:80]
+    kill()
+    return r
+
+
+def finish():
+    rows, file, target = [], payload(2048, sparse=True), os.environ["E2E_SHARE"] + "\\received.zip"
+    kill(); start_host(); time.sleep(10)
+    for hold, count in ((False, 12), (True, 4)):
+        for _ in range(count):
+            for build in ("master", "pr"):
+                rows.append(finish_one(build, file, target, hold))
+                print(json.dumps(rows[-1]), flush=True)
+                report(rows)
+    for hold in (False, True):
+        for build in ("master", "pr"):
+            mine = [r for r in rows if r["hold"] == hold and r["build"] == build]
+            states = {s: sum(r["state"] == s for r in mine) for s in {r["state"] for r in mine}}
+            print(f"RESULT opened-by-the-test={hold} {build:6} {states} peak MB {[r['peak_mb'] for r in mine]}")
+    return True
 
 
 def upload(build, payload, target, timer, address="127.0.0.1:21118", sample=False):
@@ -173,7 +243,7 @@ def disk():
 
 
 WORK.mkdir(exist_ok=True)
-ok = {"rates": rates, "disk": disk}[sys.argv[1]]()
+ok = {"rates": rates, "disk": disk, "finish": finish}[sys.argv[1]]()
 for log in LOGS.rglob("*.log"):
     text = log.read_text(encoding="utf-8", errors="replace").replace(os.environ["E2E_PASSWORD"], "***")
     (OUT / f"log-{log.parent.name}-{log.name}").write_text("\n".join(text.splitlines()[-80:]), encoding="utf-8")

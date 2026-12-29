@@ -15,9 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: windows-11-arm, test: rates}
-          - {os: windows-2022, test: disk, rate: 90, mib: 8192}
-          - {os: windows-2022, test: disk, rate: 30, mib: 5120}
+          - {os: windows-2022, test: finish, rate: 90, mib: 2048}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     env:
@@ -45,7 +43,7 @@ jobs:
       - if: matrix.test == 'rates'
         run: cd e2e/bench && cargo build --release --locked
       - name: A share with a bandwidth limit
-        if: matrix.test == 'disk'
+        if: matrix.test != 'rates'
         shell: powershell
         run: |
           $rate = [int64]$env:E2E_RATE * 1000000
