@@ -1,64 +1,43 @@
 diff --git a/src/server/uinput.rs b/src/server/uinput.rs
-index a9bc9c8ff..f5fda76fb 100644
+index a9bc9c8ff..a79ad7a10 100644
 --- a/src/server/uinput.rs
 +++ b/src/server/uinput.rs
-@@ -29,6 +29,10 @@ pub mod client {
+@@ -29,6 +29,8 @@ pub mod client {
      use std::{collections::HashMap, time::Duration};
  
      const LAYOUT_ERROR_LOG_INTERVAL: Duration = Duration::from_secs(5);
 +    // A round trip between KWin and the input method. 20 ms were too short on a slow computer.
-+    const LOCK_SCREEN_MODIFIER_DELAY: Duration = Duration::from_millis(50);
-+    // The input lock is held meanwhile, so a long text keeps the normal speed.
-+    const LOCK_SCREEN_MAX_TEXT_LEN: usize = 128;
++    const KDE_LOCK_SCREEN_MODIFIER_DELAY: Duration = Duration::from_millis(50);
  
      struct LayoutContext {
          locks: (bool, bool),
-@@ -155,6 +159,7 @@ pub mod client {
-                 return Ok(());
+@@ -115,6 +117,7 @@ pub mod client {
+             for keycode in &pressed.modifiers {
+                 self.send_raw_key(*keycode, true)?;
              }
-             let context = self.layout_context()?;
-+            let mut kde_lock_screen = None;
-             // Keep supported text after a mapping failure and report the first error.
-             // Modifier and IPC failures must still stop the sequence immediately.
-             let mut result = Ok(());
-@@ -166,12 +171,37 @@ pub mod client {
-                         continue;
-                     }
-                 };
-+                if !mapping.modifiers.is_empty()
-+                    && sequence.len() <= LOCK_SCREEN_MAX_TEXT_LEN
-+                    && *kde_lock_screen.get_or_insert_with(layout::is_kde_lock_screen)
-+                {
-+                    self.click_key_on_kde_lock_screen(mapping)?;
-+                    continue;
-+                }
-                 self.press_layout_key(chr, mapping)?;
-                 self.layout_key_up(chr)?;
++            Self::wait_on_kde_lock_screen(pressed);
+             self.send(Data::Keyboard(DataKeyboard::KeyDown(pressed.key)))
+         }
+ 
+@@ -124,9 +127,18 @@ pub mod client {
+                 // Attempt every release even if an earlier send failed.
+                 result = result.and(self.send_raw_key(*keycode, false));
              }
++            Self::wait_on_kde_lock_screen(pressed);
              result
          }
  
 +        /// KWin sends keys to its lock screen directly, but Shift goes through the input method
 +        /// first if there is one, so the key overtakes it (KDE bug 526570).
-+        fn click_key_on_kde_lock_screen(&mut self, mut mapping: LayoutKey) -> ResultType<()> {
-+            mapping.modifiers.retain(|keycode| {
-+                let query = Data::Keyboard(DataKeyboard::GetKeyState(Key::Raw(*keycode)));
-+                !self.send_get_key_state(query).unwrap_or(false)
-+            });
-+            let mut result = Ok(());
-+            for keycode in &mapping.modifiers {
-+                result = result.and(self.send_raw_key(*keycode, true));
++        fn wait_on_kde_lock_screen(pressed: &LayoutKey) {
++            if !pressed.modifiers.is_empty() && layout::is_kde_lock_screen() {
++                std::thread::sleep(KDE_LOCK_SCREEN_MODIFIER_DELAY);
 +            }
-+            std::thread::sleep(LOCK_SCREEN_MODIFIER_DELAY);
-+            result = result.and(self.send(Data::Keyboard(DataKeyboard::KeyDown(mapping.key))));
-+            result = result.and(self.release_layout_key(&mapping));
-+            std::thread::sleep(LOCK_SCREEN_MODIFIER_DELAY);
-+            result
 +        }
 +
-         fn layout_context(&mut self) -> ResultType<LayoutContext> {
-             let caps_lock =
-                 self.send_get_key_state(Data::Keyboard(DataKeyboard::GetKeyState(Key::CapsLock)))?;
+         fn layout_key_down(&mut self, chr: char) -> ResultType<()> {
+             if let Some(pressed) = self.layout_keys.get(&chr).cloned() {
+                 return self.send_layout_key_down(&pressed);
 diff --git a/src/server/uinput/layout.rs b/src/server/uinput/layout.rs
 index 31dbbdfca..f60ed66e0 100644
 --- a/src/server/uinput/layout.rs
@@ -72,24 +51,58 @@ index 31dbbdfca..f60ed66e0 100644
  pub(super) const XKB_KEYCODE_OFFSET: u16 = 8;
  const CAPS_LOCK_BIT: usize = 1;
 diff --git a/src/server/uinput/layout/source.rs b/src/server/uinput/layout/source.rs
-index 9c17d641d..661bb48b2 100644
+index 9c17d641d..becfeb788 100644
 --- a/src/server/uinput/layout/source.rs
 +++ b/src/server/uinput/layout/source.rs
-@@ -101,6 +101,17 @@ fn kde_layout_group(connection: &Connection) -> ResultType<u32> {
-     Ok(group)
+@@ -4,7 +4,13 @@ use gtk::{
+     glib::variant::FromVariant,
+ };
+ use hbb_common::{anyhow::anyhow, bail, ResultType};
+-use std::{error::Error, ffi::CString, fmt, time::Duration};
++use std::{
++    error::Error,
++    ffi::CString,
++    fmt,
++    sync::atomic::{AtomicBool, Ordering},
++    time::Duration,
++};
+ 
+ mod ibus;
+ 
+@@ -53,6 +59,7 @@ impl Source {
+         let kde_layouts = name_has_owner(&connection, "org.kde.keyboard")?;
+         // KWin 5 does not publish the layout service for a single-layout map.
+         if kde_layouts || name_has_owner(&connection, "org.kde.KWin")? {
++            update_kde_lock_screen(&connection);
+             return Ok(Self::Wayland {
+                 keymap: super::wayland::read_keymap()?,
+                 group: if kde_layouts {
+@@ -95,6 +102,28 @@ fn name_has_owner(connection: &Connection, name: &str) -> ResultType<bool> {
+     Ok(owned)
  }
  
-+/// Only KDE has this service, so the answer is a quick "no" everywhere else.
++static KDE_LOCK_SCREEN: AtomicBool = AtomicBool::new(false);
++
++/// What the last layout refresh found, for the timing of keys only.
 +pub(in crate::server::uinput) fn is_kde_lock_screen() -> bool {
-+    let Ok(connection) = Connection::new_session() else {
-+        return false;
-+    };
++    KDE_LOCK_SCREEN.load(Ordering::Relaxed)
++}
++
++fn update_kde_lock_screen(connection: &Connection) {
 +    let proxy = connection.with_proxy("org.kde.screensaver", "/ScreenSaver", DBUS_TIMEOUT);
 +    let active: Result<(bool,), dbus::Error> =
 +        proxy.method_call("org.freedesktop.ScreenSaver", "GetActive", ());
-+    active.map_or(false, |(active,)| active)
++    match active {
++        Ok((active,)) => KDE_LOCK_SCREEN.store(active, Ordering::Relaxed),
++        Err(error) => hbb_common::throttled_log!(
++            Duration::from_secs(60),
++            warn,
++            "Cannot tell whether the KDE screen is locked: {}",
++            error
++        ),
++    }
 +}
 +
- fn gnome_layout() -> ResultType<Option<Names>> {
-     let schemas = gio::SettingsSchemaSource::default()
-         .ok_or_else(|| anyhow!("GSettings schemas are unavailable"))?;
+ fn kde_layout_group(connection: &Connection) -> ResultType<u32> {
+     let proxy = connection.with_proxy("org.kde.keyboard", "/Layouts", DBUS_TIMEOUT);
+     let (group,): (u32,) = proxy.method_call("org.kde.KeyboardLayouts", "getLayout", ())?;
