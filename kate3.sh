@@ -26,12 +26,12 @@ s=$(./vmx "loginctl list-sessions --no-legend" | awk '/seat0/{print $1}'); [ "$1
 X
 FIRST=1
 kate() { # variant
-  vm 'pkill -x kate; rm -f /home/alice/k.txt; su alice -c "touch /home/alice/k.txt"'; sess_bg kate "kate -b /home/alice/k.txt"; sleep 12; [ -n "$FIRST" ] && { FIRST=; share_bg Virtual-1; }
-  ctl kate-$1 "login android; sleep 5; click 1000 500; sleep 1; android $T; sleep 2; shot a; close" | grep -vE "PEERINFO|video|closed|shot"; wait; mon 'sendkey ctrl-s'; sleep 3; screen kate-$1; echo "  $1 | Kate | sent $T | got $(vm 'cat /home/alice/k.txt; pkill -x kate')"; }
+  vm 'pkill -x kate; rm -f /home/alice/k.txt; su alice -c "touch /home/alice/k.txt"'; sess_bg kate "QT_QPA_PLATFORM=$2 kate -b /home/alice/k.txt"; sleep 12; [ -n "$FIRST" ] && { FIRST=; share_bg Virtual-1; }
+  ctl kate-$1 "login android; sleep 5; click 1000 500; sleep 1; android $T; sleep 2; shot a; close" | grep -vE "PEERINFO|video|closed|shot"; wait; mon 'sendkey ctrl-s'; sleep 3; screen kate-$1; echo "  $1 | Kate $2 | sent $T | got $(vm 'cat /home/alice/k.txt; pkill -x kate')"; }
 T='!@#$%^&*()-=aB1'
 lockonce() { vm 'rm -f /tmp/pw.log'; ctl lock-$1 "login android; sleep 3; sh bash lock.sh lock; click 640 500; sleep 2; android $P; enter; sleep 4; sh bash lock.sh state; sh bash lock.sh lock; click 640 500; sleep 2; android $P; enter; sleep 4; sh bash lock.sh state; close" | grep -vE "PEERINFO|video" > lock-$1.log; echo "  $1 | lock screen | sent $P | unlocked $(grep -c 'lock.sh state -> no' lock-$1.log) of 2 | received: $(vm 'sort /tmp/pw.log | uniq -c | tr "\n" ";"')"; screen lock-$1; vm 's=$(loginctl list-sessions --no-legend | awk "/seat0/{print \$1}"); loginctl unlock-session $s'; sleep 2; }
 gtk() { sess_bg entry "GDK_BACKEND=$2 python3 /usr/local/bin/entry.py"; sleep 4; ctl gtk-$1 "login android; sleep 3; click 640 500; sleep 1; android $T; sleep 1; close" | grep -vE "PEERINFO|video|closed|shot"; echo "  $1 | GTK $2 | sent $T | got $(vm 'grep TEXT /tmp/entry.log | tail -1' | sed 's/^TEXT //')"; vm 'systemctl -M alice@.host --user stop entry'; }
-all() { kate $1; lockonce $1; gtk $1 wayland; gtk $1 x11; }
+all() { kate $1 wayland; kate $1 xcb; kate $1 xcb; }
 vm 'rm -f /etc/ld.so.conf.d/zz.conf; ldconfig'; FIRST=1; rd 1.5.3; sleep 15; all 1.5.3
 FIRST=1; rd nightly > /dev/null 2>&1; sleep 15; all nightly; use dollar; all dollar
 cp -r $O/* $TOP/out/ 2>/dev/null

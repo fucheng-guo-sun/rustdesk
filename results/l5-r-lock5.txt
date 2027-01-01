@@ -1,0 +1,143 @@
+host apt=0
+base.img: OK
+status: done
+7.3.8-arch1-1
+pacman=0
+(27/28) Updating icon theme caches...
+(28/28) Updating the desktop file MIME type cache...
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/sddm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+kwin 6.8.4-3
+libxkbcommon 1.13.3-1
+xkeyboard-config 2.49-1
+gtk3 1:3.24.52-2
+qt6-base 6.12.1-2
+fcitx5 5.1.25-1
+screen boot: 1920x1080 138020 colours
+### RustDesk nightly b3111ed43904c42e
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+Done!
+/root/.config/rustdesk/RustDesk2.toml:1
+/home/alice/.config/rustdesk/RustDesk2.toml:1
+ 1 1000 alice seat0 492  user          tty1 no -
+   1464 root     /usr/bin/rustdesk --service
+   1501 root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   1503 alice    /usr/share/rustdesk/rustdesk --server
+   1510 alice    /usr/share/rustdesk/rustdesk --tray
+   1628 root     bash -c loginctl list-sessions --no-legend | grep seat0; ps -eo pid,user,args | grep -E "[r]ustdesk --" | cut -c1-150; p=$(pgrep -f "
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 XAUTHORITY=/run/user/1000/xauth_vKkfEu 
+1
+deny = 0
+#!/bin/bash
+{ tr -d "\0"; echo; } >> /tmp/pw.log
+3:auth optional pam_exec.so quiet expose_authtok /usr/local/bin/logpw
+4:auth       include                     system-local-login
+   4.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+######## speed on the desktop
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+  nightly | seq 100 characters |    5.7 sh echo start -> start
+  nightly | seq 100 characters |    6.2 sh bash full.sh -> full
+  nightly | android 60 characters |    5.7 sh echo start -> start
+  nightly | android 60 characters |    9.9 sh bash full.sh -> full
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+  lock | seq 100 characters |    5.6 sh echo start -> start
+  lock | seq 100 characters |    6.2 sh bash full.sh -> full
+  lock | android 60 characters |    5.6 sh echo start -> start
+  lock | android 60 characters |    9.8 sh bash full.sh -> full
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+  nightly | seq 100 characters |    5.6 sh echo start -> start
+  nightly | seq 100 characters |    6.2 sh bash full.sh -> full
+  nightly | android 60 characters |    5.6 sh echo start -> start
+  nightly | android 60 characters |   10.0 sh bash full.sh -> full
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+  lock | seq 100 characters |    5.7 sh echo start -> start
+  lock | seq 100 characters |    6.2 sh bash full.sh -> full
+  lock | android 60 characters |    5.6 sh echo start -> start
+  lock | android 60 characters |    9.9 sh bash full.sh -> full
+######## lock screen
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+== no-input-method-lock: unlocked 4 of 4
+      4 AbCd12Ef
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-no-input-method-lock: 1920x1080 138172 colours
+/usr/lib/fcitx5-wayland-launcher --reopen
+/usr/bin/fcitx5
+#### input method: fcitx5-wayland-launcher.desktop
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+== fcitx5-nightly: unlocked 0 of 12
+      3 abCd12eF
+      1 abcd12eF
+      8 abcd12ef
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-fcitx5-nightly: 1920x1080 58797 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+== fcitx5-lock: unlocked 12 of 12
+     12 AbCd12Ef
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-fcitx5-lock: 1920x1080 138155 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+== fcitx5-nightly-phone: unlocked 0 of 6
+      6 ab$381
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-fcitx5-nightly-phone: 1920x1080 58741 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+== fcitx5-lock-phone: unlocked 6 of 6
+      6 aB$#*1
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-fcitx5-lock-phone: 1920x1080 138162 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+b6d013d18a2b9496
+== fcitx5-both-phone: unlocked 6 of 6
+      6 aB$#*1
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-fcitx5-both-phone: 1920x1080 138169 colours
+/usr/bin/plasma-keyboard
+/usr/bin/fcitx5
+#### input method: org.kde.plasma.keyboard.desktop
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+== org-nightly: unlocked 0 of 12
+      1 ABCD!@ef
+      1 aBCD!2ef
+      1 aBCd12ef
+      1 abCD!@ef
+      1 abCd12EF
+      1 abcD!@EF
+      3 abcd12eF
+      2 abcd12ef
+      1 abcd1@EF
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-org-nightly: 1920x1080 58767 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+== org-lock: unlocked 12 of 12
+     12 AbCd12Ef
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-org-lock: 1920x1080 138169 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+== org-nightly-phone: unlocked 0 of 6
+      6 ab$381
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-org-nightly-phone: 1920x1080 58826 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+== org-lock-phone: unlocked 6 of 6
+      6 aB$#*1
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-org-lock-phone: 1920x1080 138168 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+b6d013d18a2b9496
+== org-both-phone: unlocked 6 of 6
+      6 aB$#*1
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-org-both-phone: 1920x1080 138162 colours

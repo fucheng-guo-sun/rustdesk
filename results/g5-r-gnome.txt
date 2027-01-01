@@ -1,0 +1,109 @@
+host apt=0
+base.img: OK
+status: done
+7.3.8-arch1-1
+pacman=0
+(29/30) Reloading GVFS config...
+(30/30) Updating the desktop file MIME type cache...
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/gdm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+1 1000 alice seat0 500  user          tty2 no -
+2 1000 alice -     509  manager       -    no -
+5    0 root  -     1109 user          -    no -
+6    0 root  -     1115 manager-early -    no -
+gnome-shell 1:51.2-1
+screen boot: 1920x1080 599 colours
+  Enabled: Yes
+  State: ACTIVE
+### RustDesk nightly b3111ed43904c42e
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+Done!
+/root/.config/rustdesk/RustDesk2.toml:1
+/home/alice/.config/rustdesk/RustDesk2.toml:1
+ 1 1000 alice seat0 500  user          tty2 no -
+   1905 root     /usr/bin/rustdesk --service
+   1942 root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   1944 alice    /usr/share/rustdesk/rustdesk --server
+   1951 alice    /usr/share/rustdesk/rustdesk --tray
+   2076 root     bash -c loginctl list-sessions --no-legend | grep seat0; ps -eo pid,user,args | grep -E "[r]ustdesk --" | cut -c1-150; p=$(pgrep -f "
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus DISPLAY=:0 WAYLAND_DISPLAY=wayland-0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.Q2WI13 
+1
+######## a main window opened from the tray, gnome
+gnome-shell: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_DESKTOP=gnome 
+      4 bwrap: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      3 xdg-desktop-por: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      2 rustdesk: 
+      2 gjs: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 xdg-permission-: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 xdg-document-po: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 wireplumber: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 systemd: XDG_SESSION_ID=2 
+      1 pipewire: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 pipewire-pulse: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 mutter-x11-fram: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 localsearch-3: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 ibus-x11: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 ibus-portal: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 ibus-extension-: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 ibus-engine-sim: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 ibus-dconf: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 ibus-daemon: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gvfsd: 
+      1 gvfsd-metadata: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gvfsd-fuse: 
+      1 gvfs-udisks2-vo: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-xsettings: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-wwan: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-usb-protect: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-sound: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-smartcard: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-sharing: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-screensaver: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-rfkill: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-printer: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-print-notif: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-power: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-media-keys: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-keyboard: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-housekeepin: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-datetime: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-color: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gsd-a11y-settin: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gnome-shell: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gnome-session-s: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 gnome-session-i: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_ID=1 
+      1 gnome-session-c: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 glycin-svg: 
+      1 glycin-image-rs: 
+      1 gdm-wayland-ses: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_ID=1 
+      1 dconf-service: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 dbus-broker: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 dbus-broker: 
+      1 dbus-broker-lau: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 dbus-broker-lau: 
+      1 at-spi2-registr: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 at-spi-bus-laun: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 Xwayland: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME 
+      1 (sd-pam): 
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+== nightly
+registered /org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk
+item tray-icon tray app rustdesk /org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk/Menu
+  clicked 2
+  main window, started by /usr/share/rustdesk/rustdesk --tray: 
+screen tray-gnome-nightly: 1920x1080 5740 colours
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+b0902214c6cdc0e2
+== env
+registered /org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk
+item tray-icon tray app rustdesk /org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk/Menu
+  clicked 2
+  main window, started by /usr/share/rustdesk/rustdesk --tray: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_DESKTOP=gnome 
+screen tray-gnome-env: 1920x1080 5738 colours
+== env, with a process that another session of the same user left behind
+registered /org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk
+item tray-icon tray app rustdesk /org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk/Menu
+  clicked 2
+  main window, started by /usr/share/rustdesk/rustdesk --tray: DESKTOP_SESSION=gnome XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_DESKTOP=gnome 
+screen tray-gnome-env-other: 1920x1080 2 colours

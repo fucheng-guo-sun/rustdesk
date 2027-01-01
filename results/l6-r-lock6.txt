@@ -1,0 +1,54 @@
+host apt=0
+base.img: OK
+status: done
+7.3.8-arch1-1
+pacman=0
+(27/28) Updating icon theme caches...
+(28/28) Updating the desktop file MIME type cache...
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/sddm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+kwin 6.8.4-3
+libxkbcommon 1.13.3-1
+xkeyboard-config 2.49-1
+gtk3 1:3.24.52-2
+qt6-base 6.12.1-2
+fcitx5 5.1.25-1
+screen boot: 1920x1080 138022 colours
+### RustDesk nightly b3111ed43904c42e
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+Done!
+/root/.config/rustdesk/RustDesk2.toml:1
+/home/alice/.config/rustdesk/RustDesk2.toml:1
+ 1 1000 alice seat0 490  user          tty1 no -
+   1457 root     /usr/bin/rustdesk --service
+   1494 root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   1496 alice    /usr/share/rustdesk/rustdesk --server
+   1503 alice    /usr/share/rustdesk/rustdesk --tray
+   1620 root     bash -c loginctl list-sessions --no-legend | grep seat0; ps -eo pid,user,args | grep -E "[r]ustdesk --" | cut -c1-150; p=$(pgrep -f "
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 XAUTHORITY=/run/user/1000/xauth_bimeov 
+1
+deny = 0
+#!/bin/bash
+{ tr -d "\0"; echo; } >> /tmp/pw.log
+3:auth optional pam_exec.so quiet expose_authtok /usr/local/bin/logpw
+4:auth       include                     system-local-login
+   4.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+######## first attempt after locking
+/usr/lib/fcitx5-wayland-launcher --reopen
+/usr/bin/fcitx5
+#### input method: fcitx5-wayland-launcher.desktop
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+== fcitx5-first: unlocked 20 of 20
+     20 AbCd12Ef
+   1.1 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-fcitx5-first: 1920x1080 114 colours
+/usr/bin/plasma-keyboard
+/usr/bin/fcitx5
+#### input method: org.kde.plasma.keyboard.desktop
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+176fef57366b4367
+== org-first: unlocked 20 of 20
+     20 AbCd12Ef
+   1.1 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen lock-org-first: 1920x1080 113 colours

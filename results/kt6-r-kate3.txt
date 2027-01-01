@@ -1,0 +1,86 @@
+host apt=0
+48:  vm "echo 'Server=https://archive.archlinux.org/repos/2026/11/28/\$repo/os/\$arch' > /etc/pacman.d/mirrorlist; for i in 1 2 3 4 5 6; do pacman -Syyuuw --noconfirm --needed --disable-download-timeout $1 sddm gtk3 python-gobject
+base.img: OK
+status: done
+7.3.8-arch1-1
+pacman=0
+(26/27) Updating icon theme caches...
+(27/27) Updating the desktop file MIME type cache...
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/sddm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+error: package 'qt6-wayland' was not found
+kate 26.08.3-1
+kscreenlocker 6.8.3-1
+libinput 1.32.0-2
+kwin 6.8.3-3
+libxkbcommon 1.13.2-1
+xkeyboard-config 2.49-1
+gtk3 1:3.24.52-2
+qt6-base 6.12.1-1
+fcitx5 5.1.23-1
+kwin 6.8.3-3
+screen boot: 1920x1080 138412 colours
+### RustDesk nightly b3111ed43904c42e
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+Done!
+/root/.config/rustdesk/RustDesk2.toml:1
+/home/alice/.config/rustdesk/RustDesk2.toml:1
+ 1 1000 alice seat0 504  user          tty1 no -
+   1480 root     /usr/bin/rustdesk --service
+   1517 root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   1519 alice    /usr/share/rustdesk/rustdesk --server
+   1526 alice    /usr/share/rustdesk/rustdesk --tray
+   1644 root     bash -c loginctl list-sessions --no-legend | grep seat0; ps -eo pid,user,args | grep -E "[r]ustdesk --" | cut -c1-150; p=$(pgrep -f "
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 XAUTHORITY=/run/user/1000/xauth_JDnIKZ 
+1
+deny = 0
+#!/bin/bash
+{ tr -d "\0"; echo; } >> /tmp/pw.log
+3:auth optional pam_exec.so quiet expose_authtok /usr/local/bin/logpw
+4:auth       include                     system-local-login
+### RustDesk 1.5.3 81096d2f65fd4335
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+Done!
+/root/.config/rustdesk/RustDesk2.toml:1
+/home/alice/.config/rustdesk/RustDesk2.toml:1
+ 1 1000 alice seat0 504  user          tty1 no -
+   2259 root     /usr/bin/rustdesk --service
+   2295 root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2297 alice    /usr/share/rustdesk/rustdesk --server
+   2304 alice    /usr/share/rustdesk/rustdesk --tray
+   2420 root     bash -c loginctl list-sessions --no-legend | grep seat0; ps -eo pid,user,args | grep -E "[r]ustdesk --" | cut -c1-150; p=$(pgrep -f "
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 XAUTHORITY=/run/user/1000/xauth_JDnIKZ 
+1
+   0.0 MSGBOX nook-nocancel-hasclose | Wayland | Please Select the screen to be shared(Operate on the peer side).
+   3.5 LOGIN ok Linux 1.5.3 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-1.5.3: 1920x1080 93367 colours
+  1.5.3 | Kate wayland | sent !@#$%^&*()-=aB1 | got !@#$%^&*()-=aB1
+   0.0 MSGBOX nook-nocancel-hasclose | Wayland | Please Select the screen to be shared(Operate on the peer side).
+   0.9 LOGIN ok Linux 1.5.3 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-1.5.3: 1920x1080 96342 colours
+  1.5.3 | Kate xcb | sent !@#$%^&*()-=aB1 | got !@%^&()-=aB1
+   0.0 MSGBOX nook-nocancel-hasclose | Wayland | Please Select the screen to be shared(Operate on the peer side).
+   0.9 LOGIN ok Linux 1.5.3 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-1.5.3: 1920x1080 96341 colours
+  1.5.3 | Kate xcb | sent !@#$%^&*()-=aB1 | got !@%^&()-=aB1
+   0.0 MSGBOX nook-nocancel-hasclose | Wayland | Please Select the screen to be shared(Operate on the peer side).
+   3.5 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-nightly: 1920x1080 93373 colours
+  nightly | Kate wayland | sent !@#$%^&*()-=aB1 | got !@#$%^&*()-=aB1
+   0.9 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-nightly: 1920x1080 96427 colours
+  nightly | Kate xcb | sent !@#$%^&*()-=aB1 | got !@#%^&*()-=aB1
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-nightly: 1920x1080 96427 colours
+  nightly | Kate xcb | sent !@#$%^&*()-=aB1 | got !@#%^&*()-=aB1
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+f229e87550db4171
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-dollar: 1920x1080 93370 colours
+  dollar | Kate wayland | sent !@#$%^&*()-=aB1 | got !@#$%^&*()-=aB1
+   1.0 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-dollar: 1920x1080 96486 colours
+  dollar | Kate xcb | sent !@#$%^&*()-=aB1 | got !@#$%^&*()-=aB1
+   0.9 LOGIN ok Linux 1.5.5 displays [(0, 0, 1920, 1080, '', 1.0)] current 0
+screen kate-dollar: 1920x1080 96486 colours
+  dollar | Kate xcb | sent !@#$%^&*()-=aB1 | got !@#$%^&*()-=aB1
