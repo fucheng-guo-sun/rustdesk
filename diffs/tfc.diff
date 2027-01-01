@@ -1,0 +1,19 @@
+diff --git a/src/linux_x11/mod.rs b/src/linux_x11/mod.rs
+index a029a61..668639b 100755
+--- a/src/linux_x11/mod.rs
++++ b/src/linux_x11/mod.rs
+@@ -280,6 +280,14 @@ impl Context {
+         };
+ 
+         change_keyboard_mapping(self.display, keycode, keysym);
++        // X11 reads a single upper case symbol as the pair of both cases, and the key without
++        // Shift gives the lower one.
++        if !self.is_valid_remapping(keysym, keycode) {
++            unsafe {
++                ffi::XChangeKeyboardMapping(self.display, keycode as c_int, 2, [keysym; 2].as_ptr(), 1);
++                ffi::XSync(self.display, ffi::False);
++            }
++        }
+         if self.is_valid_remapping(keysym, keycode) {
+             self.remap_keysym.insert(keysym, keycode);
+             Ok(keycode)

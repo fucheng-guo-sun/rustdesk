@@ -1,0 +1,27 @@
+diff --git a/src/server/uinput/layout.rs b/src/server/uinput/layout.rs
+index 31dbbdfca..394f4186a 100644
+--- a/src/server/uinput/layout.rs
++++ b/src/server/uinput/layout.rs
+@@ -15,7 +15,7 @@ const NUM_LOCK_BIT: usize = 2;
+ const SHIFT_BIT: usize = 4;
+ const LAYOUT_STATE_COUNT: usize = 8;
+ const DEFAULT_GROUP: u32 = 0;
+-const VENDOR_KEYSYM_BIT: u32 = 0x1000_0000;
++const MAX_X11_KEYCODE: u16 = 255;
+ 
+ #[derive(Clone)]
+ pub(super) struct LayoutKey {
+@@ -250,10 +250,10 @@ impl<'a> State<'a> {
+             for keycode in self.keymap.keycodes().filter_map(supported_keycode) {
+                 let symbol = self.symbol(keycode);
+                 // Keypad aliases can produce the same text but different shortcuts.
+-                // libxkbcommon also gives phone keys such as XF86NumericPound a character, but GTK
+-                // takes no text from them.
++                // Keys above the X11 range, such as KEY_DOLLAR and KEY_NUMERIC_POUND, have a
++                // character too, but applications take no text from them.
+                 let candidates = if (keysyms::KP_Space..=keysyms::KP_Equal).contains(&symbol)
+-                    || symbol & VENDOR_KEYSYM_BIT != 0
++                    || keycode > MAX_X11_KEYCODE
+                 {
+                     &mut keypad_mappings
+                 } else {

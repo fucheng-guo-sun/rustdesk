@@ -1,0 +1,16 @@
+diff --git a/libs/enigo/src/linux/xdo.rs b/libs/enigo/src/linux/xdo.rs
+index 7796904f9..9b321789a 100644
+--- a/libs/enigo/src/linux/xdo.rs
++++ b/libs/enigo/src/linux/xdo.rs
+@@ -240,6 +240,11 @@ impl MouseControllable for EnigoXdo {
+ 
+ fn keysequence<'a>(key: Key) -> Cow<'a, str> {
+     if let Key::Layout(c) = key {
++        // libxdo maps a key that the layout does not have to this one symbol, and X11 then gives
++        // the lower case without Shift.
++        if c.is_uppercase() {
++            return Cow::Owned(format!("Shift+U{:X}", c as u32));
++        }
+         return Cow::Owned(format!("U{:X}", c as u32));
+     }
+     if let Key::Raw(k) = key {
