@@ -1,8 +1,8 @@
-name: e2e-linux-kate2
+name: e2e-linux-gnome4
 # throwaway: open Linux reports on f534c9276 (master of the nightly)
 on:
   push:
-    branches: ['e2e/linux-kate2']
+    branches: ['e2e/linux-gnome4']
 permissions: { contents: read, actions: read }
 env:
   BASE: f534c927637dd40fb66d932a0291f33e2dae97f4
@@ -13,13 +13,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: kate2, c: 'bash kate2.sh' }
+          - { n: gnome, c: 'bash tray4.sh gnome' }
     name: ${{ matrix.n }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: gh run download 53085423979 -R $GITHUB_REPOSITORY -n libs6 -D libs; ls -R libs
+      - run: gh run download 53087611536 -R $GITHUB_REPOSITORY -n libs7 -D libs
         env: { GH_TOKEN: '${{ github.token }}' }
       - run: |
           set +e
