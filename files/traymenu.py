@@ -8,6 +8,11 @@ def call(dest, path, iface, m, args=None): return b.call_sync(dest, path, iface,
 def prop(dest, path, iface, p): return call(dest, path, 'org.freedesktop.DBus.Properties', 'Get', GLib.Variant('(ss)', (iface, p)))[0]
 for item in prop('org.kde.StatusNotifierWatcher', '/StatusNotifierWatcher', 'org.kde.StatusNotifierWatcher', 'RegisteredStatusNotifierItems'):
     dest, _, path = item.partition('/'); dest = dest.rstrip('@'); path = '/' + path; print('registered', item)
+    if not dest:   # the GNOME extension lists the path only: ask every connection for it
+        for n in call('org.freedesktop.DBus', '/org/freedesktop/DBus', 'org.freedesktop.DBus', 'ListNames')[0]:
+            try:
+                if n.startswith(':') and prop(n, path, 'org.kde.StatusNotifierItem', 'Id'): dest = n
+            except GLib.Error: pass
     i = prop(dest, path, 'org.kde.StatusNotifierItem', 'Id'); menu = prop(dest, path, 'org.kde.StatusNotifierItem', 'Menu'); print('item', i, menu)
     if 'rustdesk' not in i.lower() and 'tray' not in i.lower(): continue
     _, (root, _, kids) = call(dest, menu, 'com.canonical.dbusmenu', 'GetLayout', GLib.Variant('(iias)', (0, -1, [])))
