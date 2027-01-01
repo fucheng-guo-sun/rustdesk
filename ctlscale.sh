@@ -15,7 +15,7 @@ chown -R alice: /home/alice/.config'
 case $DE in gnome) vm 'printf "[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=alice\n" > /etc/gdm/custom.conf; systemctl disable sddm 2>/dev/null; systemctl enable gdm; systemctl set-default graphical.target';; *) autologin $DE;; esac
 reboot 45; screen boot; vm 'loginctl list-sessions --no-legend; pacman -Q kwin gnome-shell hyprland 2>/dev/null'; rd nightly >/dev/null; vm 'systemctl stop rustdesk; systemctl disable rustdesk; pkill -x rustdesk; modprobe uinput'
 setscale() { case $DE in plasma) sess "python3 /usr/local/bin/layout.py '1920x1080 0,0 $1 p'";; gnome) sess "python3 /usr/local/bin/gscale.py $1";; hyprland) vm "sed -i 's/scale = [0-9.]*/scale = $1/' /home/alice/.config/hypr/hyprland.lua"; sess 'hyprctl reload'; sleep 2; sess 'hyprctl monitors | grep -E "scale|at 0x0"';; esac; }
-R=0; for s in 1 1 2 1; do R=$((R+1)) echo "################ $DE, scale $s"; setscale $s; sleep 3
+R=0; for s in 1 1 2 1; do R=$((R+1)); echo "################ $DE, scale $s"; setscale $s; sleep 3
   vm 'pkill -u alice -x rustdesk; sleep 1'; sess_bg rc "rustdesk --connect 10.0.2.2:21128 --password $PW"; sleep 25; [ $DE = gnome ] && { mon 'sendkey ret'; sleep 3; }; screen $DE-$R-$s
   cal=$(python3 $F/appcal.py $O/screen-$DE-$R-$s.png V1); echo "  picture of the host on the screen (x y w h): $cal"
   [ "${cal%% *}" = none ] && { vm 'tail -5 /tmp/rc.log'; continue; }
