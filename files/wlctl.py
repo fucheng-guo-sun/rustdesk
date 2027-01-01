@@ -125,6 +125,11 @@ for step in [x.strip() for x in re.split(r';\s+', sys.argv[2]) if x.strip()]:
                 if ch.isupper(): key(c, down=True, mode=pb.Translate, chr=50)
                 key(c, down=True, mode=pb.Translate, seq=ch)
                 if ch.isupper(): key(c, down=False, mode=pb.Translate, chr=50)
+        elif op == 'hot':   # translate mode: a character while Ctrl and Shift (or Ctrl alone) are held
+            mods = [37, 50] if a[0] == 'cs' else [37]
+            for k in mods: key(c, down=True, mode=pb.Translate, chr=k)
+            key(c, down=True, mode=pb.Translate, seq=a[1])
+            for k in reversed(mods): key(c, down=False, mode=pb.Translate, chr=k)
         elif op == 'sh':
             import subprocess; log('sh', rest[:40], '->', subprocess.run(['bash', '-c', rest], capture_output=True, text=True).stdout.strip()); c.pump(0.1)
         elif op == 'seq': key(c, press=True, mode=pb.Legacy, seq=rest)
