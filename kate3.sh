@@ -3,7 +3,7 @@ export W=$PWD/work; TOP=$(cd ..; pwd); mkdir -p $W/src $W/out; cp -R files $W/sr
 ARCHDATE=2026/11/28; host; python3 - $W/src/files/wl.sh $ARCHDATE <<'PY'
 import sys
 f, d = sys.argv[1:]; t = open(f).read(); old = 'vm "pacman -Syu --noconfirm'; assert old in t
-open(f, 'w').write(t.replace(old, 'vm "echo Server=https://archive.archlinux.org/repos/' + d + '/\\$repo/os/\\$arch > /etc/pacman.d/mirrorlist; pacman -Syyuu --noconfirm'))
+open(f, 'w').write(t.replace(old, 'vm "echo \'Server=https://archive.archlinux.org/repos/' + d + '/\\$repo/os/\\$arch\' > /etc/pacman.d/mirrorlist; pacman -Syyuu --noconfirm'))
 PY
 . $W/src/files/wl.sh; grep -n 'Syyuu' $W/src/files/wl.sh | cut -c1-230; arch_vm "plasma-workspace plasma-desktop kwin konsole kate xdg-desktop-portal-kde kscreen breeze xorg-xwayland qt6-tools python-pyqt6 fcitx5 systemsettings"
 vm 'mkdir -p /home/alice/.config/environment.d; echo QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1 > /home/alice/.config/environment.d/a.conf; printf "[Daemon]\nAutolock=false\nLockOnResume=false\n" > /home/alice/.config/kscreenlockerrc; printf "[Keyboard]\nNumLock=0\n" > /home/alice/.config/kcminputrc; chown -R alice: /home/alice/.config'
