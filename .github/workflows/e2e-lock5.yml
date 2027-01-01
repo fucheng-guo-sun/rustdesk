@@ -1,0 +1,61 @@
+name: e2e-linux-lock5
+# throwaway: open Linux reports on f534c9276 (master of the nightly)
+on:
+  push:
+    branches: ['e2e/linux-lock5']
+permissions: { contents: read, actions: read }
+env:
+  BASE: f534c927637dd40fb66d932a0291f33e2dae97f4
+  NIGHTLY_RUN: "53060630891"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.BASE }}", path: src, submodules: recursive }
+      - name: one library per fix
+        env: { GH_TOKEN: '${{ github.token }}', CARGO_PROFILE_RELEASE_LTO: "false", CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16" }
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends build-essential clang libclang-dev cmake nasm pkg-config meson ninja-build bison \
+            libgtk-3-dev libxdo-dev libpulse-dev libasound2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libva-dev libvdpau-dev \
+            libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxfixes-dev libxrandr-dev libxtst-dev \
+            libvpx-dev libyuv-dev libopus-dev libaom-dev libpam0g-dev libdbus-1-dev libssl-dev
+          mkdir -p $HOME/pc && printf 'prefix=/usr\nlibdir=${prefix}/lib/x86_64-linux-gnu\nincludedir=${prefix}/include\nName: libyuv\nDescription: libyuv\nVersion: 0\nLibs: -L${libdir} -lyuv\nCflags: -I${includedir}\n' > $HOME/pc/libyuv.pc
+          export PKG_CONFIG_PATH=$HOME/pc
+          rustup toolchain install 1.75 --profile minimal
+          gh run download $NIGHTLY_RUN -R $GITHUB_REPOSITORY -n bridge-artifact -D bridge
+          cp bridge/src/bridge_generated*.rs src/src/
+          mkdir -p out/deps; cd src
+          build() { cargo +1.75 build --release --lib --features flutter,unix-file-copy-paste,drm,drm-wake,linux-pkg-config $2; strip -o ../out/$1.so target/release/liblibrustdesk.so; }
+          git apply ../h/diffs/lock.diff; build lock --locked; git apply ../h/diffs/dollar.diff; build both --locked
+          for l in $(ldd ../out/lock.so | grep -oE '/[^ ]*lib(vpx|aom|yuv|opus|jpeg|SvtAv1Enc|dav1d)[^ ]*'); do cp -L $l ../out/deps/; done; ls -l ../out ../out/deps
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: libs8, path: out, retention-days: 3 }
+  t:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: lock5, c: 'bash lock5.sh' }
+    name: ${{ matrix.n }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: libs8, path: libs }
+      - run: |
+          set +e
+          curl -fsSLo nightly.deb https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-x86_64.deb; sha256sum nightly.deb libs/*.so libs/deps/*; mkdir -p out; mkdir -p t; cp -r files *.sh t/; cd t
+          ${{ matrix.c }} 2>&1 | tee result.txt
+          mkdir -p up; tar cz -C .. out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 files/cert.pem; cp result.txt up/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ matrix.n }}', path: t/up, retention-days: 3 }
