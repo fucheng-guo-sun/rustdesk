@@ -1,8 +1,8 @@
 diff --git a/src/server/uinput.rs b/src/server/uinput.rs
-index a9bc9c8ff..4e0f0c816 100644
+index a9bc9c8ff..efa850be1 100644
 --- a/src/server/uinput.rs
 +++ b/src/server/uinput.rs
-@@ -755,6 +755,47 @@ pub mod service {
+@@ -755,6 +755,48 @@ pub mod service {
          Ok(keyboard)
      }
  
@@ -32,7 +32,7 @@ index a9bc9c8ff..4e0f0c816 100644
 +            let Ok(now) = device.get_led_state() else {
 +                continue;
 +            };
-+            let events: Vec<_> = [
++            let mut events: Vec<_> = [
 +                evdev::LedType::LED_NUML,
 +                evdev::LedType::LED_CAPSL,
 +                evdev::LedType::LED_SCROLLL,
@@ -42,6 +42,7 @@ index a9bc9c8ff..4e0f0c816 100644
 +            .map(|led| InputEvent::new(EventType::LED, led.0, leds.contains(led) as i32))
 +            .collect();
 +            if !events.is_empty() {
++                events.push(InputEvent::new(EventType::SYNCHRONIZATION, 0, 0));
 +                allow_err!(device.send_events(&events));
 +            }
 +        }
@@ -50,7 +51,7 @@ index a9bc9c8ff..4e0f0c816 100644
      pub fn map_key(key: &enigo::Key) -> ResultType<(evdev::Key, bool)> {
          if let Some(k) = KEY_MAP.get(&key) {
              log::trace!("mapkey matched in KEY_MAP, evdev={:?}", &k);
-@@ -1010,7 +1051,10 @@ pub mod service {
+@@ -1010,7 +1052,10 @@ pub mod service {
      fn spawn_keyboard_handler(stream: Connection) {
          log::debug!("spawn_keyboard_handler: new keyboard handler connection");
          stream.spawn(|mut stream| async move {
