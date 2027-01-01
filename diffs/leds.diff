@@ -1,16 +1,27 @@
 diff --git a/src/server/uinput.rs b/src/server/uinput.rs
-index a9bc9c8ff..668a0de32 100644
+index a9bc9c8ff..4e0f0c816 100644
 --- a/src/server/uinput.rs
 +++ b/src/server/uinput.rs
-@@ -755,6 +755,36 @@ pub mod service {
+@@ -755,6 +755,47 @@ pub mod service {
          Ok(keyboard)
      }
  
-+    /// Every keyboard with lights, and the lights that are on.
++    /// Every keyboard with lights, and the lights that are on. It opens no other device.
 +    fn keyboard_leds() -> Vec<(evdev::Device, AttributeSet<evdev::LedType>)> {
-+        evdev::enumerate()
-+            .filter(|(_, device)| device.supported_leds().is_some())
-+            .filter_map(|(_, device)| device.get_led_state().ok().map(|leds| (device, leds)))
++        let Ok(entries) = std::fs::read_dir("/sys/class/input") else {
++            return vec![];
++        };
++        entries
++            .flatten()
++            .filter(|entry| entry.file_name().to_string_lossy().starts_with("event"))
++            .filter(|entry| {
++                std::fs::read_to_string(entry.path().join("device/capabilities/led"))
++                    .map_or(false, |leds| leds.trim() != "0")
++            })
++            .filter_map(|entry| {
++                evdev::Device::open(std::path::Path::new("/dev/input").join(entry.file_name())).ok()
++            })
++            .filter_map(|device| device.get_led_state().ok().map(|leds| (device, leds)))
 +            .collect()
 +    }
 +
@@ -39,15 +50,15 @@ index a9bc9c8ff..668a0de32 100644
      pub fn map_key(key: &enigo::Key) -> ResultType<(evdev::Key, bool)> {
          if let Some(k) = KEY_MAP.get(&key) {
              log::trace!("mapkey matched in KEY_MAP, evdev={:?}", &k);
-@@ -1010,9 +1040,11 @@ pub mod service {
+@@ -1010,7 +1051,10 @@ pub mod service {
      fn spawn_keyboard_handler(stream: Connection) {
          log::debug!("spawn_keyboard_handler: new keyboard handler connection");
          stream.spawn(|mut stream| async move {
+-            let mut keyboard = match create_uinput_keyboard() {
 +            let leds = keyboard_leds();
-             let mut keyboard = match create_uinput_keyboard() {
++            let keyboard = create_uinput_keyboard();
++            restore_keyboard_leds(leds);
++            let mut keyboard = match keyboard {
                  Ok(keyboard) => {
                      log::debug!("UInput keyboard device created successfully");
-+                    restore_keyboard_leds(leds);
                      keyboard
-                 }
-                 Err(e) => {
