@@ -1,0 +1,34 @@
+diff --git a/src/server/uinput.rs b/src/server/uinput.rs
+index a9bc9c8ff..fc68e9e3f 100644
+--- a/src/server/uinput.rs
++++ b/src/server/uinput.rs
+@@ -42,6 +42,13 @@ pub mod client {
+         }
+     }
+ 
++    fn settle(pressed: &LayoutKey) {
++        let ms = std::fs::read_to_string("/tmp/rdms").ok().and_then(|s| s.trim().parse().ok()).unwrap_or(0u64);
++        if ms > 0 && !pressed.modifiers.is_empty() {
++            std::thread::sleep(Duration::from_millis(ms));
++        }
++    }
++
+     pub struct UInputKeyboard {
+         conn: Connection,
+         rt: Runtime,
+@@ -115,6 +122,7 @@ pub mod client {
+             for keycode in &pressed.modifiers {
+                 self.send_raw_key(*keycode, true)?;
+             }
++            settle(pressed);
+             self.send(Data::Keyboard(DataKeyboard::KeyDown(pressed.key)))
+         }
+ 
+@@ -124,6 +132,7 @@ pub mod client {
+                 // Attempt every release even if an earlier send failed.
+                 result = result.and(self.send_raw_key(*keycode, false));
+             }
++            settle(pressed);
+             result
+         }
+ 
