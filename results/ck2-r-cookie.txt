@@ -1,0 +1,171 @@
+host apt=0
+base.img: OK
+status: done
+7.3.8-arch1-1
+pacman=0
+(27/28) Updating icon theme caches...
+(28/28) Updating the desktop file MIME type cache...
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/sddm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+1 1000 alice seat0 487 user          tty1 no -
+2 1000 alice -     492 manager       -    no -
+5    0 root  -     902 user          -    no -
+6    0 root  -     907 manager-early -    no -
+kwin 6.8.4-3
+screen boot: 1920x1080 138137 colours
+### RustDesk nightly b3111ed43904c42e
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+Done!
+/root/.config/rustdesk/RustDesk2.toml:1
+/home/alice/.config/rustdesk/RustDesk2.toml:1
+ 1 1000 alice seat0 487  user          tty1 no -
+   1445 root     /usr/bin/rustdesk --service
+   1482 root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   1484 alice    /usr/share/rustdesk/rustdesk --server
+   1491 alice    /usr/share/rustdesk/rustdesk --tray
+   1610 root     bash -c loginctl list-sessions --no-legend | grep seat0; ps -eo pid,user,args | grep -E "[r]ustdesk --" | cut -c1-150; p=$(pgrep -f "
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 XAUTHORITY=/run/user/1000/xauth_PBYtYX 
+1
+/etc/pam.d/sddm:5:-auth       optional    pam_kwallet5.so
+/etc/pam.d/sddm:15:-session    optional    pam_kwallet5.so         auto_start
+Connection to 127.0.0.1 closed by remote host.
+screen sddm-first: 1920x1080 10190 colours
+screen desktop-first: 1920x1080 138285 colours
+4 1000 alice seat0 908  user          tty1 no -
+944 /usr/bin/ksecretd --pam-login 12 13
+total 8
+-rw------- 1 alice alice 60 Jan  1 07:06 kdewallet.kwl
+-rw------- 1 alice alice 56 Jan  1 07:06 kdewallet.salt
+chromium 159.0.8154.112-1
+kwallet 6.33.0-1
+/usr/bin/xdg-mime: line 885: qtpaths: command not found
+/usr/bin/xdg-mime: line 885: qtpaths: command not found
+/usr/bin/xdg-mime: line 885: qtpaths: command not found
+chromium.desktop
+KDE_SESSION_VERSION=6 XDG_CURRENT_DESKTOP=KDE 
+######## nightly, round 1
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+  log in: /login -> NOT logged in
+  reload: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: 
+  1. browser started from the desktop again: / -> logged in
+0
+  clicked 2
+screen main-nightly-1: 1920x1080 69803 colours
+screen link-nightly-1: 1920x1080 80419 colours
+  browser runs in /user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium.slice/ap
+  2. browser started by the link in RustDesk: / -> NOT logged in
+screen after-nightly-1: 1920x1080 69756 colours
+0
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  3. browser started from the desktop afterwards: / -> NOT logged in
+0
+######## env, round 1
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+b0902214c6cdc0e2
+  log in: /login -> NOT logged in
+  reload: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  1. browser started from the desktop again: / -> logged in
+0
+  clicked 2
+screen main-env-1: 1920x1080 69791 colours
+screen link-env-1: 1920x1080 75994 colours
+  browser runs in /user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium.slice/ap
+  2. browser started by the link in RustDesk: / -> logged in
+screen after-env-1: 1920x1080 68990 colours
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  3. browser started from the desktop afterwards: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
+######## nightly, round 2
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+  log in: /login -> NOT logged in
+  reload: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  1. browser started from the desktop again: / -> logged in
+0
+  clicked 2
+screen main-nightly-2: 1920x1080 69802 colours
+screen link-nightly-2: 1920x1080 80410 colours
+  browser runs in /user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium.slice/ap
+  2. browser started by the link in RustDesk: / -> NOT logged in
+screen after-nightly-2: 1920x1080 69747 colours
+0
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  3. browser started from the desktop afterwards: / -> NOT logged in
+0
+######## env, round 2
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+b0902214c6cdc0e2
+  log in: /login -> NOT logged in
+  reload: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  1. browser started from the desktop again: / -> logged in
+0
+  clicked 2
+screen main-env-2: 1920x1080 69803 colours
+screen link-env-2: 1920x1080 76005 colours
+  browser runs in /user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium.slice/ap
+  2. browser started by the link in RustDesk: / -> logged in
+screen after-env-2: 1920x1080 69002 colours
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  3. browser started from the desktop afterwards: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
+######## nightly, round 3
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+  log in: /login -> NOT logged in
+  reload: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  1. browser started from the desktop again: / -> logged in
+0
+  clicked 2
+screen main-nightly-3: 1920x1080 69802 colours
+screen link-nightly-3: 1920x1080 80422 colours
+  browser runs in /user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium.slice/ap
+  2. browser started by the link in RustDesk: / -> NOT logged in
+screen after-nightly-3: 1920x1080 69754 colours
+0
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  3. browser started from the desktop afterwards: / -> NOT logged in
+0
+######## env, round 3
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+b0902214c6cdc0e2
+  log in: /login -> NOT logged in
+  reload: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  1. browser started from the desktop again: / -> logged in
+0
+  clicked 2
+screen main-env-3: 1920x1080 69795 colours
+screen link-env-3: 1920x1080 75999 colours
+  browser runs in /user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium.slice/ap
+  2. browser started by the link in RustDesk: / -> logged in
+screen after-env-3: 1920x1080 68996 colours
+0
+  stored cookie: 127.0.0.1|user|v11|51
+  keys in KWallet: Chromium Safe Storage;   in the Secret Service: label = Chromium Safe Storage;created = 2027-01-01 07:08:58;
+  3. browser started from the desktop afterwards: / -> logged in
+0
+  stored cookie: 127.0.0.1|user|v11|51
