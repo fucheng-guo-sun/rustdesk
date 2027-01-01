@@ -1,0 +1,44 @@
+name: e2e-linux-fp2
+# throwaway: Flatpak runtime 25.08 with an old Flatpak, on X11, Sciter and arm64
+on:
+  push:
+    branches: ['e2e/linux-fp2']
+permissions: { contents: read, actions: read }
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ a: x86_64, on: ubuntu-22.04 }, { a: aarch64, on: ubuntu-22.04-arm }] }
+    name: ${{ matrix.a }}
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f534c927637dd40fb66d932a0291f33e2dae97f4, path: src }
+      - run: |
+          set -eo pipefail; sudo apt-get update -q >/dev/null; sudo apt-get install -yq flatpak flatpak-builder >/dev/null
+          flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo; mkdir -p up
+          cd src/flatpak; sed -i 's/"24.08"/"25.08"/' rustdesk.json; git clone -q https://github.com/flathub/shared-modules.git; git -C shared-modules checkout -q 34add58f536223b780a3c9f077980cdaa51fc81f
+          for v in "" -sciter; do [ "${{ matrix.a }}$v" = aarch64-sciter ] && continue
+            curl -fsSLo rustdesk.deb https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-${{ matrix.a }}$v.deb
+            flatpak-builder --user --install-deps-from=flathub -y --force-clean --repo=repo$v ./build ./rustdesk.json > b.log 2>&1 || { tail -30 b.log; exit 1; }; tail -2 b.log
+            flatpak build-bundle ./repo$v ../../b$v.flatpak com.rustdesk.RustDesk; done
+      - run: |
+          set +e; bash fpold.sh ${{ matrix.a }} 2>&1 | tee up/result.txt; tar cz out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 files/cert.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ matrix.a }}', path: up, retention-days: 3 }
+  kde:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh run download 53071979799 -R $GITHUB_REPOSITORY -n fp -D fp
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: |
+          set +e; mkdir -p out t; cp -r files *.sh t/; cd t; bash flat.sh 2>&1 | tee result.txt
+          mkdir -p up; tar cz -C .. out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 files/cert.pem; cp result.txt up/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: r-kde, path: t/up, retention-days: 3 }
