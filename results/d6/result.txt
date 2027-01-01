@@ -1,0 +1,106 @@
+host apt=0
+base.img: OK
+status: done
+7.3.8-arch1-1
+pacman=0
+(27/28) Updating icon theme caches...
+(28/28) Updating the desktop file MIME type cache...
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/sddm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+kwin 6.8.4-3
+libxkbcommon 1.13.3-1
+xkeyboard-config 2.49-1
+gtk3 1:3.24.52-2
+qt6-base 6.12.1-2
+fcitx5 5.1.25-1
+screen boot: 1920x1080 138018 colours
+### RustDesk nightly b3111ed43904c42e
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+Done!
+/root/.config/rustdesk/RustDesk2.toml:1
+/home/alice/.config/rustdesk/RustDesk2.toml:1
+ 1 1000 alice seat0 489  user          tty1 no -
+   1463 root     /usr/bin/rustdesk --service
+   1500 root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   1502 alice    /usr/share/rustdesk/rustdesk --server
+   1509 alice    /usr/share/rustdesk/rustdesk --tray
+   1627 root     bash -c loginctl list-sessions --no-legend | grep seat0; ps -eo pid,user,args | grep -E "[r]ustdesk --" | cut -c1-150; p=$(pgrep -f "
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 XAUTHORITY=/run/user/1000/xauth_joEtjB 
+1
+#### layout us
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+   0.0 MSGBOX nook-nocancel-hasclose | Wayland | Please Select the screen to be shared(Operate on the peer side).
+  nightly | layout us | GTK wayland | typed a$#*1 | got a$#*1
+  nightly | layout us | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+dollar keycode 442;
+  nightly | layout us | GTK x11 | typed a$#*1 | got a#*1
+  nightly | layout us | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+f229e87550db4171
+  dollar | layout us | GTK wayland | typed a$#*1 | got a$#*1
+  dollar | layout us | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+Shift+dollar keycode 13;
+  dollar | layout us | GTK x11 | typed a$#*1 | got a$#*1
+  dollar | layout us | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+Shift+dollar keycode 13;
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+6b997c7d9be29e8e
+  dollar2 | layout us | GTK wayland | typed a$#*1 | got a$#*1
+  dollar2 | layout us | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+Shift+dollar keycode 13;
+  dollar2 | layout us | GTK x11 | typed a$#*1 | got a$#*1
+  dollar2 | layout us | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+Shift+dollar keycode 13;
+#### layout fr
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+  nightly | layout fr | GTK wayland | typed a$#*1 | got a$#*1
+  nightly | layout fr | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 442;Ctrl+dollar keycode 35;
+  nightly | layout fr | GTK x11 | typed a$#*1 | got a$#*1
+  nightly | layout fr | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+dollar keycode 35;
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+f229e87550db4171
+  dollar | layout fr | GTK wayland | typed a$#*1 | got a$#*1
+  dollar | layout fr | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+dollar keycode 35;
+  dollar | layout fr | GTK x11 | typed a$#*1 | got a$#*1
+  dollar | layout fr | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+dollar keycode 35;
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+6b997c7d9be29e8e
+  dollar2 | layout fr | GTK wayland | typed a$#*1 | got a$#*1
+  dollar2 | layout fr | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 442;Ctrl+dollar keycode 35;
+  dollar2 | layout fr | GTK x11 | typed a$#*1 | got a$#*1
+  dollar2 | layout fr | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+dollar keycode 35;
+#### layout se
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+  nightly | layout se | GTK wayland | typed a$#*1 | got a$#*1
+  nightly | layout se | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 442;Ctrl+dollar keycode 442;
+  nightly | layout se | GTK x11 | typed a$#*1 | got a#*1
+  nightly | layout se | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got 
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+f229e87550db4171
+  dollar | layout se | GTK wayland | typed a$#*1 | got a$#*1
+  dollar | layout se | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+onequarter keycode 13;Ctrl+dollar keycode 13;
+  dollar | layout se | GTK x11 | typed a$#*1 | got a$#*1
+  dollar | layout se | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+onequarter keycode 13;Ctrl+dollar keycode 13;
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+6b997c7d9be29e8e
+  dollar2 | layout se | GTK wayland | typed a$#*1 | got a$#*1
+  dollar2 | layout se | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 442;Ctrl+dollar keycode 13;
+  dollar2 | layout se | GTK x11 | typed a$#*1 | got a$#*1
+  dollar2 | layout se | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+dollar keycode 13;
+#### layout gb
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+563ca2d569230652
+  nightly | layout gb | GTK wayland | typed a$#*1 | got a$#*1
+  nightly | layout gb | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+dollar keycode 442;
+  nightly | layout gb | GTK x11 | typed a$#*1 | got a#*1
+  nightly | layout gb | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+f229e87550db4171
+  dollar | layout gb | GTK wayland | typed a$#*1 | got a$#*1
+  dollar | layout gb | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+Shift+dollar keycode 13;
+  dollar | layout gb | GTK x11 | typed a$#*1 | got a$#*1
+  dollar | layout gb | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+Shift+dollar keycode 13;
+ldd: warning: you do not have execution permission for `/usr/share/rustdesk/lib/librustdesk.so'
+6b997c7d9be29e8e
+  dollar2 | layout gb | GTK wayland | typed a$#*1 | got a$#*1
+  dollar2 | layout gb | GTK wayland | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+Shift+dollar keycode 13;
+  dollar2 | layout gb | GTK x11 | typed a$#*1 | got a$#*1
+  dollar2 | layout gb | GTK x11 | Ctrl+Shift+$, then Ctrl+$ | got Ctrl+Shift+dollar keycode 13;Ctrl+Shift+dollar keycode 13;

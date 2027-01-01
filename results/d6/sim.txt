@@ -1,0 +1,284 @@
+SHIFT af(ps): version 1 $: $ -> ?, €: € -> ?
+SHIFT af(uz): version 1 $: $ -> ?, €: € -> ?
+SHIFT af: version 1 $: $ -> ?, €: € -> ?
+SHIFT al(plisi): version 1 €: € -> ?
+SHIFT ara(mac-phonetic): version 1 $: $ -> €
+SHIFT at(mac): version 1 €: € -> ‰
+SHIFT be(iso-alternate): version 1 €: € -> ¢
+SHIFT be(nodeadkeys): version 1 €: € -> ¢
+SHIFT be(oss): version 1 $: $ -> *, €: € -> ¢
+SHIFT be(oss_latin9): version 1 $: $ -> *, €: € -> ¢
+SHIFT be(wang): version 1 €: € -> ¢
+SHIFT be: version 1 €: € -> ¢
+SHIFT by(typographic): version 1 €: € -> ?
+SHIFT ca(fr-legacy): version 1 €: € -> ?
+SHIFT ca(multix): version 1 €: € -> ?
+SHIFT ca: version 1 €: € -> ?
+SHIFT cd: version 1 $: $ -> ?
+SHIFT ch(de_mac): version 1 $: $ -> £, €: € -> Ë
+SHIFT ch(de_nodeadkeys): version 1 €: € -> E
+SHIFT ch(fr): version 1 €: € -> E
+SHIFT ch(fr_mac): version 1 $: $ -> £, €: € -> Ë
+SHIFT ch(fr_nodeadkeys): version 1 €: € -> E
+SHIFT ch(legacy): version 1 €: € -> E
+SHIFT ch: version 1 €: € -> E
+SHIFT cm(azerty): version 1 $: $ -> €
+SHIFT cm(french): version 1 €: € -> ¢
+SHIFT cz(bksl): version 1 $: $ -> ?, €: € -> E
+SHIFT cz(qwerty): version 1 $: $ -> ?, €: € -> E
+SHIFT cz(qwerty-mac): version 1 $: $ -> £, €: € -> ®
+SHIFT cz(qwerty_bksl): version 1 $: $ -> ?, €: € -> E
+SHIFT cz(rus): version 1 $: $ -> 6
+SHIFT cz(winkeys): version 1 $: $ -> ?, €: € -> E
+SHIFT cz(winkeys-qwerty): version 1 $: $ -> ?, €: € -> E
+SHIFT cz: version 1 $: $ -> ?, €: € -> E
+SHIFT de(T3): version 1 €: € -> Œ
+SHIFT de(dvorak): version 1 €: € -> ę
+SHIFT de(e1): version 1 €: € -> ?
+SHIFT de(e2): version 1 €: € -> ?
+SHIFT de(mac): version 1 €: € -> ‰
+SHIFT de(mac_nodeadkeys): version 1 €: € -> ‰
+SHIFT de(us): version 1 €: € -> ¢
+SHIFT dk(dvorak): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT dk(mac): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT dk(mac_nodeadkeys): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT dk(nodeadkeys): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT dk(winkeys): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT dk: version 1 $: $ -> ¼, €: € -> ¢
+SHIFT dz(azerty-deadkeys): version 1 €: € -> ¢
+SHIFT dz(ber): version 1 $: $ -> £
+SHIFT dz(qwerty-gb-deadkeys): version 1 €: € -> ¼
+SHIFT dz(qwerty-us-deadkeys): version 1 €: € -> ?
+SHIFT dz: version 1 $: $ -> £, €: € -> ¢
+SHIFT ee(dvorak): version 1 €: € -> ?
+SHIFT ee(nodeadkeys): version 1 €: € -> ⅜
+SHIFT ee(us): version 1 €: € -> ?
+SHIFT ee: version 1 €: € -> ⅜
+SHIFT epo(legacy): version 1 €: € -> ?
+SHIFT es(ast): version 1 €: € -> ¢
+SHIFT es(cat): version 1 €: € -> ¢
+SHIFT es(deadtilde): version 1 €: € -> ¢
+SHIFT es(dvorak): version 1 €: € -> ?
+SHIFT es(nodeadkeys): version 1 €: € -> ¢
+SHIFT es(winkeys): version 1 €: € -> ⅜
+SHIFT es: version 1 €: € -> ¢
+SHIFT fi(classic): version 1 $: $ -> ¢, €: € -> º
+SHIFT fi(mac): version 1 $: $ -> ¢, €: € -> ¢
+SHIFT fi(nodeadkeys): version 1 $: $ -> ¢, €: € -> º
+SHIFT fi(smi): version 1 $: $ -> ¢, €: € -> ‰
+SHIFT fi(winkeys): version 1 $: $ -> «, €: € -> “
+SHIFT fi: version 1 $: $ -> «, €: € -> ?
+SHIFT fo(nodeadkeys): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT fo: version 1 $: $ -> ¼, €: € -> ¢
+SHIFT fr(afnor): version 1 $: $ -> ?, €: € -> ?
+SHIFT fr(azerty): version 1 $: $ -> £, €: € -> ?
+SHIFT fr(bepo): version 1 $: $ -> #, €: € -> ?
+SHIFT fr(bepo_afnor): version 1 $: $ -> #, €: € -> ?
+SHIFT fr(bepo_latin9): version 1 $: $ -> #, €: € -> ?
+SHIFT fr(bre): version 1 $: $ -> δ, €: € -> ε
+SHIFT fr(geo): version 1 €: € -> ?
+SHIFT fr(latin9): version 1 $: $ -> £, €: € -> ¢
+SHIFT fr(latin9_nodeadkeys): version 1 $: $ -> £, €: € -> ¢
+SHIFT fr(mac): version 1 $: $ -> *, €: € -> ¥
+SHIFT fr(nodeadkeys): version 1 €: € -> ¢
+SHIFT fr(oci): version 1 $: $ -> £, €: € -> ¢
+SHIFT fr(oss): version 1 $: $ -> £, €: € -> ¢
+SHIFT fr(oss_latin9): version 1 $: $ -> £, €: € -> ¢
+SHIFT fr(oss_nodeadkeys): version 1 $: $ -> £, €: € -> ¢
+SHIFT fr(us): version 1 €: € -> ¤
+SHIFT fr: version 1 €: € -> ¢
+SHIFT gb(colemak): version 1 €: € -> ¼
+SHIFT gb(colemak_dh): version 1 €: € -> ¼
+SHIFT gb(dvorak): version 1 €: € -> ?
+SHIFT gb(dvorakukp): version 1 €: € -> ?
+SHIFT gb(extd): version 1 €: € -> ¼
+SHIFT gb(gla): version 1 €: € -> ¼
+SHIFT gb(intl): version 1 €: € -> ¼
+SHIFT gb(mac): version 1 €: € -> ⅛
+SHIFT gb(mac_intl): version 1 €: € -> ½
+SHIFT gb(pl): version 1 €: € -> ¼
+SHIFT gb: version 1 €: € -> ¼
+SHIFT ge(ergonomic): version 1 $: $ -> ?, €: € -> ?
+SHIFT ge(mess): version 1 €: € -> ?
+SHIFT ge: version 1 €: € -> ?
+SHIFT gh(akan): version 1 $: $ -> ¢
+SHIFT gh(ewe): version 1 $: $ -> ¢
+SHIFT gh(fula): version 1 $: $ -> ¢, €: € -> ¢
+SHIFT gh(ga): version 1 $: $ -> ¢
+SHIFT gh(hausa): version 1 $: $ -> ¢, €: € -> ¢
+SHIFT gh: version 1 $: $ -> ¢
+SHIFT gr(polytonic): version 1 €: € -> ϵ
+SHIFT gr: version 1 €: € -> ‰
+SHIFT hr(us): version 1 €: € -> ?
+SHIFT hu(101_qwerty_comma_dead): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(101_qwerty_comma_nodead): version 1 €: € -> ↑
+SHIFT hu(101_qwerty_dot_dead): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(101_qwerty_dot_nodead): version 1 €: € -> ↑
+SHIFT hu(101_qwertz_comma_dead): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(101_qwertz_comma_nodead): version 1 €: € -> ↑
+SHIFT hu(101_qwertz_dot_dead): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(101_qwertz_dot_nodead): version 1 €: € -> ↑
+SHIFT hu(102_qwerty_comma_dead): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(102_qwerty_comma_nodead): version 1 €: € -> ↑
+SHIFT hu(102_qwerty_dot_dead): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(102_qwerty_dot_nodead): version 1 €: € -> ↑
+SHIFT hu(102_qwertz_comma_dead): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(102_qwertz_comma_nodead): version 1 €: € -> ↑
+SHIFT hu(102_qwertz_dot_dead): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(102_qwertz_dot_nodead): version 1 €: € -> ↑
+SHIFT hu(nodeadkeys): version 1 €: € -> ↑
+SHIFT hu(qwerty): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu(standard): version 1 $: $ -> ¢, €: € -> ↑
+SHIFT hu: version 1 $: $ -> ¢, €: € -> ↑
+SHIFT ie(CloGaelach): version 1 €: € -> ¢
+SHIFT ie: version 1 €: € -> ¢
+SHIFT il(phonetic): version 1 €: € -> ?
+SHIFT il(si2): version 1 €: € -> ?
+SHIFT il: version 1 €: € -> ?
+SHIFT iq(ku): version 1 $: $ -> ¼, €: € -> ?
+SHIFT iq(ku_f): version 1 €: € -> ?
+SHIFT ir(azb): version 1 $: $ -> 4, €: € -> ?
+SHIFT ir(ku): version 1 $: $ -> ¼, €: € -> ?
+SHIFT ir(ku_f): version 1 €: € -> ?
+SHIFT ir(pes_keypad): version 1 $: $ -> 4, €: € -> ?
+SHIFT ir: version 1 $: $ -> 4, €: € -> ?
+SHIFT is(dvorak): version 1 €: € -> ?
+SHIFT is: version 1 €: € -> ¢
+SHIFT it(fur): version 1 €: € -> ½
+SHIFT it(geo): version 1 €: € -> ¢
+SHIFT it(ibm): version 1 €: € -> ?
+SHIFT it(mac): version 1 $: $ -> *, €: € -> ?
+SHIFT it(nodeadkeys): version 1 €: € -> ¢
+SHIFT it(scn): version 1 €: € -> ê
+SHIFT it(us): version 1 €: € -> ?
+SHIFT it(winkeys): version 1 €: € -> ⅜
+SHIFT it: version 1 €: € -> ¢
+SHIFT ke(kik): version 1 €: € -> ¢
+SHIFT kh: version 1 $: $ -> ៴, €: € -> ៵
+SHIFT latam(colemak): version 1 €: € -> ↑
+SHIFT latam(deadtilde): version 1 €: € -> ¢
+SHIFT latam(dvorak): version 1 €: € -> ?
+SHIFT latam(nodeadkeys): version 1 €: € -> ¢
+SHIFT latam: version 1 €: € -> ¢
+SHIFT lt(ibm): version 1 €: € -> E
+SHIFT lt(lekp): version 1 $: $ -> ?, €: € -> ?
+SHIFT lt(lekpa): version 1 $: $ -> ?, €: € -> ?
+SHIFT lt(ratise): version 1 €: € -> ¥
+SHIFT lt(std): version 1 €: € -> E
+SHIFT lv(adapted): version 1 $: $ -> €
+SHIFT lv(apostrophe): version 1 €: € -> ¢
+SHIFT lv(ergonomic): version 1 €: € -> ¢
+SHIFT lv(fkey): version 1 €: € -> ¢
+SHIFT lv(modern): version 1 €: € -> ¢
+SHIFT lv(modern-cyr): version 1 €: € -> ¢
+SHIFT lv(tilde): version 1 €: € -> ¢
+SHIFT lv: version 1 €: € -> ¢
+SHIFT ma(french): version 1 €: € -> ¢
+SHIFT ma(tifinagh): version 1 $: $ -> £, €: € -> ?
+SHIFT ma(tifinagh-alt): version 1 $: $ -> £
+SHIFT ma(tifinagh-alt-phonetic): version 1 $: $ -> £
+SHIFT ma(tifinagh-extended): version 1 $: $ -> £, €: € -> ?
+SHIFT ma(tifinagh-extended-phonetic): version 1 $: $ -> £, €: € -> ?
+SHIFT ma(tifinagh-phonetic): version 1 $: $ -> £, €: € -> ?
+SHIFT md(gag): version 1 $: $ -> ?, €: € -> ¢
+SHIFT md: version 1 €: € -> ?
+SHIFT me(cyrillic): version 1 €: € -> £
+SHIFT me(cyrillicalternatequotes): version 1 €: € -> £
+SHIFT me(cyrillicyz): version 1 €: € -> £
+SHIFT ml(fr-oss): version 1 $: $ -> £, €: € -> ¢
+SHIFT ml(us-intl): version 1 €: € -> ?
+SHIFT mn: version 1 $: $ -> ?, €: € -> ?
+SHIFT mt(alt-gb): version 1 €: € -> ¼
+SHIFT mt(alt-us): version 1 €: € -> ?
+SHIFT ng(hausa): version 1 $: $ -> ¢, €: € -> ¢
+SHIFT ng(igbo): version 1 $: $ -> ¢
+SHIFT ng(yoruba): version 1 $: $ -> ¢
+SHIFT ng: version 1 $: $ -> ¢
+SHIFT nl(std): version 1 €: € -> ?
+SHIFT nl(us): version 1 €: € -> ?
+SHIFT nl: version 1 €: € -> ¢
+SHIFT no(colemak): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT no(colemak_dh): version 1 €: € -> ¥
+SHIFT no(colemak_dh_wide): version 1 €: € -> ¥
+SHIFT no(dvorak): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT no(nodeadkeys): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT no(smi): version 1 $: $ -> ¢, €: € -> ‰
+SHIFT no(smi_nodeadkeys): version 1 $: $ -> ¢, €: € -> ‰
+SHIFT no(winkeys): version 1 $: $ -> ¼, €: € -> ‰
+SHIFT no: version 1 $: $ -> ¼, €: € -> ¢
+SHIFT pk(snd): version 1 $: $ -> ?
+SHIFT pl(csb): version 1 €: € -> ¢
+SHIFT pl(dvp): version 1 $: $ -> ~, €: € -> ?
+SHIFT pl(legacy): version 1 €: € -> ¢
+SHIFT pl(qwertz): version 1 €: € -> ¢
+SHIFT pl: version 1 €: € -> ‰
+SHIFT pt(mac): version 1 €: € -> ¢
+SHIFT pt(mac_nodeadkeys): version 1 €: € -> ¢
+SHIFT pt(nodeadkeys): version 1 €: € -> ¢
+SHIFT pt: version 1 €: € -> ¢
+SHIFT ro(std): version 1 €: € -> ?
+SHIFT ro(winkeys): version 1 $: $ -> ?, €: € -> ?
+SHIFT ro: version 1 €: € -> ?
+SHIFT rs(alternatequotes): version 1 €: € -> £
+SHIFT rs(rue): version 1 €: € -> £
+SHIFT rs(yz): version 1 €: € -> £
+SHIFT rs: version 1 €: € -> £
+SHIFT ru(cv_latin): version 1 €: € -> ?
+SHIFT ru(phonetic_azerty): version 1 €: € -> ¢
+SHIFT ru(xal): version 1 $: $ -> ?, €: € -> ?
+SHIFT se(colemak): version 1 $: $ -> ¼, €: € -> ‰
+SHIFT se(dvorak): version 1 $: $ -> ¼, €: € -> ‰
+SHIFT se(mac): version 1 $: $ -> ¢, €: € -> ¢
+SHIFT se(nodeadkeys): version 1 $: $ -> ¼, €: € -> ‰
+SHIFT se(rus): version 1 $: $ -> ¼, €: € -> ‰
+SHIFT se(smi): version 1 $: $ -> ¢, €: € -> ‰
+SHIFT se(svdvorak): version 1 $: $ -> ¼, €: € -> ‰
+SHIFT se(us_dvorak): version 1 €: € -> ?
+SHIFT se: version 1 $: $ -> ¼, €: € -> ‰
+SHIFT sk(bksl): version 1 $: $ -> ?, €: € -> E
+SHIFT sk(qwerty): version 1 $: $ -> ?, €: € -> E
+SHIFT sk(qwerty_bksl): version 1 $: $ -> ?, €: € -> E
+SHIFT sk: version 1 $: $ -> ?, €: € -> E
+SHIFT sn: version 1 $: $ -> £, €: € -> ¢
+SHIFT sy(ku): version 1 $: $ -> ¼, €: € -> ?
+SHIFT sy(ku_f): version 1 €: € -> ?
+SHIFT tg: version 1 $: $ -> £, €: € -> ?
+SHIFT tr(alt): version 1 €: € -> ?
+SHIFT tr(e): version 1 €: € -> ?
+SHIFT tr(f): version 1 €: € -> ?
+SHIFT tr(intl): version 1 $: $ -> ¼, €: € -> ¢
+SHIFT tr(ku): version 1 $: $ -> ¼, €: € -> ?
+SHIFT tr(ku_f): version 1 €: € -> ?
+SHIFT tr: version 1 $: $ -> ¼, €: € -> ?
+SHIFT tw(indigenous): version 1 €: € -> ¢
+SHIFT tw(saisiyat): version 1 €: € -> ¢
+SHIFT tw: version 1 €: € -> ¢
+SHIFT ua(crh): version 1 $: $ -> ¼, €: € -> ?
+SHIFT ua(crh_alt): version 1 €: € -> ?
+SHIFT ua(crh_f): version 1 €: € -> ?
+SHIFT ua(macOS): version 1 $: $ -> €
+SHIFT ua: version 1 $: $ -> €
+SHIFT us(alt-intl): version 1 €: € -> ?
+SHIFT us(altgr-intl): version 1 €: € -> ?
+SHIFT us(colemak): version 1 €: € -> ¥
+SHIFT us(colemak_dh): version 1 €: € -> ¥
+SHIFT us(colemak_dh_iso): version 1 €: € -> ¥
+SHIFT us(colemak_dh_ortho): version 1 €: € -> ¥
+SHIFT us(colemak_dh_wide): version 1 €: € -> ¥
+SHIFT us(colemak_dh_wide_iso): version 1 €: € -> ¥
+SHIFT us(dvorak-alt-intl): version 1 €: € -> ?
+SHIFT us(dvorak-intl): version 1 €: € -> ?
+SHIFT us(dvp): version 1 $: $ -> ~
+SHIFT us(euro): version 1 €: € -> ?
+SHIFT us(hbs): version 1 €: € -> ¢
+SHIFT us(intl): version 1 €: € -> ?
+SHIFT us(workman-intl): version 1 €: € -> ?
+SHIFT vn(fr): version 1 $: $ -> £, €: € -> ¢
+SHIFT vn(us): version 1 €: € -> ?
+SHIFT za: version 1 €: € -> ⅜
+TOTAL layouts 600, not loadable 0
+TOTAL master: typed wrongly 1, missing 0, above 255 1152 | shortcuts with Shift held unlike master 0
+TOTAL PR: typed wrongly 1, missing 0, above 255 384 | shortcuts with Shift held unlike master 381
+TOTAL PR + held_shift: typed wrongly 1, missing 0, above 255 384 | shortcuts with Shift held unlike master 0
+test server::uinput::layout::sim::all_layouts ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 330 filtered out; finished in 16.13s
