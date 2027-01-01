@@ -1,0 +1,31 @@
+name: e2e-linux-kate
+# throwaway: open Linux reports on f534c9276 (master of the nightly)
+on:
+  push:
+    branches: ['e2e/linux-kate']
+permissions: { contents: read, actions: read }
+env:
+  BASE: f534c927637dd40fb66d932a0291f33e2dae97f4
+  NIGHTLY_RUN: "53060630891"
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: kate, c: 'bash kate.sh' }
+    name: ${{ matrix.n }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh run download 53085423979 -R $GITHUB_REPOSITORY -n libs6 -D libs; ls -R libs
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: |
+          set +e
+          curl -fsSLo nightly.deb https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-x86_64.deb; sha256sum nightly.deb libs/*.so libs/deps/*; mkdir -p out; mkdir -p t; cp -r files *.sh t/; cd t
+          ${{ matrix.c }} 2>&1 | tee result.txt
+          mkdir -p up; tar cz -C .. out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 files/cert.pem; cp result.txt up/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ matrix.n }}', path: t/up, retention-days: 3 }
