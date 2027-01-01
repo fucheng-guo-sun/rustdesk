@@ -5,11 +5,11 @@ mk hst ubuntu:24.04; hr "$APT /pkg/nightly.deb xvfb openbox xdotool x11-xkb-util
 export RD_PW=$PW RD_HOST=$(ip hst); ctl() { PYTHONPATH=pb timeout 200 python3 files/wlctl.py "$@"; }
 use() { hr "L=\$(readlink -f /usr/share/rustdesk/lib/librustdesk.so); if [ $1 = nightly ]; then cp /root/nightly.so \$L; else cp /w/libs/$1.so \$L; fi; ldd \$L | grep 'not found'; sha256sum \$L | cut -c1-16"; }
 run() { # <layout at the start of the server> <layout afterwards>
-  hr 'pkill -x rustdesk; pkill -f entry.py; pkill -x openbox; pkill -x Xvfb; sleep 1; rm -f /tmp/.X87-lock; true'
+  hr 'pkill -x rustdesk; pkill -f "[e]ntry.py"; pkill -x openbox; pkill -x Xvfb; sleep 1; rm -f /tmp/.X87-lock; true'
   h "setsid Xvfb :87 -screen 0 1024x768x24 -fbdir /fb >/tmp/x.log 2>&1 </dev/null & sleep 2; dbus-daemon --session --fork --print-address > /tmp/bus"
   h "setxkbmap $1; setsid openbox >/dev/null 2>&1 </dev/null & sleep 1; setsid rustdesk --server >/tmp/server.log 2>&1 </dev/null & sleep 7; setxkbmap $2; setsid python3 /w/lib/entry.py >> /tmp/entry.log 2>&1 </dev/null & sleep 3; pgrep -x rustdesk | tr '\n' ' '"; echo
   for how in tseq android seq; do case $how in tseq) n='translate mode';; android) n='one key per character';; seq) n='text';; esac
-    h ': > /tmp/entry.log'; ctl $L "login; sleep 1; $how äöüÄÖÜ; $how éÉжЖ; $how aB1; sleep 1; close" | grep -vE "LOGIN ok|closed|video|PEERINFO"
+    h ': > /tmp/entry.log'; ctl $L "login; sleep 4; click 300 600; $how äöüÄÖÜ; $how éÉжЖ; $how aB1; sleep 1; close" | grep -vE "LOGIN ok|closed|video|PEERINFO"
     echo "  $L | server started with $1, now $2 | $n | sent äöüÄÖÜéÉжЖaB1 | got $(h 'tail -1 /tmp/entry.log' | sed 's/^TEXT //')"
     h "xdotool key --delay 30 ctrl+a BackSpace"; done; }
 for L in nightly tfc xdo; do use $L; run us us; run us de; run de de; done
