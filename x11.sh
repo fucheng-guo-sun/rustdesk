@@ -7,10 +7,10 @@ use() { hr "L=\$(readlink -f /usr/share/rustdesk/lib/librustdesk.so); if [ $1 = 
 run() { # <layout at the start of the server> <layout afterwards>
   hr 'pkill -x rustdesk; pkill -f "[e]ntry.py"; pkill -x openbox; pkill -x Xvfb; sleep 1; rm -f /tmp/.X87-lock; true'
   h "setsid Xvfb :87 -screen 0 1024x768x24 -fbdir /fb >/tmp/x.log 2>&1 </dev/null & sleep 2; dbus-daemon --session --fork --print-address > /tmp/bus"
-  h "setxkbmap $1; setsid openbox >/dev/null 2>&1 </dev/null & sleep 1; setsid rustdesk --server >/tmp/server.log 2>&1 </dev/null & sleep 7; setxkbmap $2; setsid python3 /w/lib/entry.py >> /tmp/entry.log 2>&1 </dev/null & sleep 3; pgrep -x rustdesk | tr '\n' ' '"; echo
+  h "setxkbmap $1; setsid openbox >/dev/null 2>&1 </dev/null & sleep 1; setsid env LANG=C.UTF-8 rustdesk --server >/tmp/server.log 2>&1 </dev/null & sleep 7; setxkbmap $2; setsid python3 /w/lib/entry.py >> /tmp/entry.log 2>&1 </dev/null & sleep 3; pgrep -x rustdesk | tr '\n' ' '"; echo
   for how in tseq android seq; do case $how in tseq) n='translate mode';; android) n='one key per character';; seq) n='text';; esac
-    h ': > /tmp/entry.log'; ctl $L "login; sleep 4; click 300 600; $how äöüÄÖÜ; $how éÉжЖ; $how aB1; sleep 1; close" | grep -vE "LOGIN ok|closed|video|PEERINFO"
-    echo "  $L | server started with $1, now $2 | $n | sent äöüÄÖÜéÉжЖaB1 | got $(h 'tail -1 /tmp/entry.log' | sed 's/^TEXT //')"
+    h ': > /tmp/entry.log'; ctl $L "login; sleep 4; click 300 600; $how äöüÄÖÜ; $how ßéÉñÑжЖ; $how aB1€; sleep 1; close" | grep -vE "LOGIN ok|closed|video|PEERINFO"
+    echo "  $L | server started with $1, now $2 | $n | sent äöüÄÖÜßéÉñÑжЖaB1€ | got $(h 'tail -1 /tmp/entry.log' | sed 's/^TEXT //')"
     h "xdotool key --delay 30 ctrl+a BackSpace"; done; }
-for L in nightly tfc xdo; do use $L; run us us; run us de; run de de; done
+for L in ${VARIANTS:-nightly tfc xdo}; do use $L; run us us; run us de; run de de; done
 hr 'dpkg -l libxdo3 libgtk-3-0t64 | tail -2'; cp -r $O/* ../out/ 2>/dev/null
